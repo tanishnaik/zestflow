@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 20px 40px -10px rgba(30, 27, 24, 0.04);
+        }
+        .glass-panel {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+        body {
+            background-color: #FBF7F1; /* Using Brand Base Cream */
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#2b4e30",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#706e69",
+                        "surface-container": "#f4ece7",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e9e1dc",
+                        "surface-container-high": "#efe7e1",
+                        "inverse-on-surface": "#f7efea",
+                        "surface-container-low": "#faf2ed",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#575651",
+                        "secondary": "#436746",
+                        "on-surface-variant": "#59413a",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#aa3600",
+                        "on-primary-container": "#ffeee9",
+                        "surface-dim": "#e0d9d3",
+                        "surface-bright": "#fff8f4",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "on-primary-fixed-variant": "#822800",
+                        "surface": "#fff8f4",
+                        "secondary-fixed": "#c4edc3",
+                        "on-primary-fixed": "#390c00",
+                        "primary-container": "#c1440e",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e6e2dc",
+                        "primary": "#9b3100",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#496d4b",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#33302c",
+                        "secondary-container": "#c4edc3",
+                        "on-tertiary-container": "#f5f1eb",
+                        "outline-variant": "#e1bfb5",
+                        "primary-fixed": "#ffdbcf",
+                        "on-surface": "#1e1b18",
+                        "inverse-primary": "#ffb59c",
+                        "on-secondary-fixed": "#002108",
+                        "on-tertiary-fixed-variant": "#484743",
+                        "outline": "#8d7168",
+                        "on-background": "#1e1b18",
+                        "primary-fixed-dim": "#ffb59c",
+                        "secondary-fixed-dim": "#a9d1a8",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fff8f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-xl": "64px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Newsreader"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "title-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Newsreader"],
+                        "display-lg-mobile": ["Newsreader"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar (JSON Anchor) -->
+<header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface flex justify-between items-center px-margin-desktop py-4 border-b border-outline-variant/10">
+<div class="flex items-center gap-stack-md">
+<span class="font-display-lg text-headline-md text-primary dark:text-primary-fixed-dim">ZestFlow</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200" href="#">Overview</a>
+<a class="text-primary font-bold border-b-2 border-primary transition-colors duration-200" href="#">Vehicle Info</a>
+<a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200" href="#">Wallet</a>
+<a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-high rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-high rounded-full transition-all">settings</button>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a friendly delivery driver wearing a clean, modern terracotta-colored polo shirt. High-key natural lighting illuminates his warm smile against a soft cream background, reflecting the ZestFlow brand's sophisticated and artisanal heritage aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2b1BLiS17ISFcSeik9ihdj8JPpHwd7qZNMobqAf0NDGjK83Qq1eqgGAyPUiSsbr6Pf17i-7YLkedfZM_e2aqhKPVY2LAI0ZxVI_bP_9ED0xjBTSywkI1w3plW_W8-BzM2nFmKlzAcb74D9d6irjJyyflkE_lsFu_Cda7fWKd8163lA5VVHm_k9Dg07VHGGfhsJeCf6RjkNdvj8Z1BVKdXa7WM2VRhnhbguEK0EkIpqt1lGSlItDbHqSRSctqsjnFI1Ilyy5KF1nug"/>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-xl">
+<!-- Header Section -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Registered Delivery Vehicle</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your vehicle details and verification status for regional deliveries.</p>
+</div>
+<!-- Bento Grid Layout for Vehicle Details -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Primary Vehicle Card -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-[24px] p-stack-lg editorial-shadow border border-outline-variant/10 relative overflow-hidden">
+<div class="flex flex-col md:flex-row gap-stack-lg items-start md:items-center">
+<!-- Vehicle Image/Illustration Placeholder -->
+<div class="w-full md:w-64 h-48 rounded-xl overflow-hidden bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="A sleek, modern electric delivery scooter in a vibrant terracotta orange color, parked in a minimalist, sun-drenched courtyard with architectural shadows. The visual style is photography-forward with editorial precision, emphasizing clean lines and a premium boutique feel consistent with the ZestFlow brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5GQP8fEcHr6ySZfC2-hHbGc0vogwCEWNSvPApgbVlk_JyiSG5U8jyvb5tKA6k-8i_1-WJOJO8JbMibU1yxpEoEg_mHFAJZNq2Pb3CF3QWOc01md1buEPNAvQhtlhFG6I69LjKAllrvy9WdVuzOMLTdHA739NJhL0uaeeH9KigFRmPSRK4nQWKVK46a34wFBXaXrFdh_OhTGgluE95e-tWL9PGc-T3dippK1WBa-a3NFgCxJP4Wn9k0AKiHwL96iLMzNAH861AETHz"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-label-sm font-label-sm text-on-surface uppercase tracking-wider">Verified</span>
+</div>
+</div>
+<!-- Details Content -->
+<div class="flex-1 space-y-stack-md">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Vespa Elettrica 2023</h2>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mt-1">Primary Scooter</p>
+</div>
+<button class="px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-primary-container transition-all active:scale-95" onclick="toggleDrawer()">Update Details</button>
+</div>
+<div class="grid grid-cols-2 gap-stack-md pt-4 border-t border-outline-variant/10">
+<div>
+<span class="text-label-sm font-label-sm text-on-surface-variant block mb-1">License Plate</span>
+<span class="font-title-lg text-title-lg text-on-surface tracking-widest font-bold">MH 12 AB 4567</span>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-on-surface-variant block mb-1">Verification Status</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-title-lg text-title-lg text-secondary font-semibold">Active</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Cards Grid -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Status Badge Card -->
+<div class="bg-secondary-container/30 rounded-[24px] p-stack-md border border-secondary-container/50 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+<div>
+<h4 class="font-title-lg text-label-md text-on-secondary-fixed-variant">Identity Secured</h4>
+<p class="text-label-sm font-label-sm text-on-secondary-fixed-variant/70">Background check completed Mar 2024</p>
+</div>
+</div>
+<!-- Document Checklist -->
+<div class="bg-surface-container-low rounded-[24px] p-stack-lg border border-outline-variant/10 flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-stack-md">Compliance</h3>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Insurance Policy</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Expires Dec 2024</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Vehicle Permit</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Verified</span>
+</li>
+<li class="flex items-center justify-between opacity-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+<span class="font-body-md text-body-md text-on-surface">Emissions Test</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-bold">Required</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Aesthetic Imagery Section -->
+<section class="mt-stack-xl">
+<div class="relative w-full h-[400px] rounded-[32px] overflow-hidden editorial-shadow group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, wide-angle shot of a serene Indian city street at golden hour. The lighting is warm and amber-toned, casting long, elegant shadows. In the foreground, a beautifully maintained delivery vehicle is partially visible, emphasizing the authentic but high-end nature of the delivery service. The overall aesthetic is editorial, luxurious, and photography-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNsYUATCx7d8BrkJBG0oiITwVqtqEXqXITQcuVFtPxIbjjzME-Lxr9ouJL4IslixYVZg1jgJtigwhJV0dLlFzJvru3SVi07rwGyk-6SskWQ3PykKxEoB8DncvsHrkUWh-4XAyxoV7XITlCquKCszeyYDZ9fBWGp4aV743M_SimtFIls4_Ge87BPNUht2FqDVisZ0eg7VblO3A0djr4kW9Lsmk-1DXWXEJykrf9Gz7ciaP7QhWb3DcDWDp0ec4Mkxqj1aXpwFbahY7J"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-stack-xl">
+<span class="text-white/80 font-label-md text-label-md uppercase tracking-widest mb-2">Regional Excellence</span>
+<h2 class="text-white font-headline-md text-headline-md max-w-xl italic">"Authenticity is the soul of our journey. Every delivery reflects our heritage."</h2>
+</div>
+</div>
+</section>
+</main>
+<!-- Slide-out Drawer for Update (Hidden by default) -->
+<div class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[60] hidden transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<div class="fixed right-0 top-0 h-full w-full md:w-[450px] bg-white z-[70] translate-x-full transition-transform duration-500 ease-in-out shadow-2xl flex flex-col" id="update-drawer">
+<!-- Grabber for mobile -->
+<div class="w-full flex justify-center py-4 md:hidden">
+<div class="w-12 h-1.5 bg-outline-variant/30 rounded-full"></div>
+</div>
+<div class="p-stack-lg border-b border-outline-variant/10 flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm">Update Vehicle Info</h2>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" onclick="toggleDrawer()">close</button>
+</div>
+<div class="p-stack-lg flex-1 overflow-y-auto">
+<form class="space-y-6">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Vehicle Type</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="border-2 border-primary bg-primary-fixed/10 p-4 rounded-xl flex flex-col items-center cursor-pointer">
+<input checked="" class="hidden" name="vtype" type="radio"/>
+<span class="material-symbols-outlined text-primary text-3xl mb-2">moped</span>
+<span class="font-label-md text-label-md font-bold text-primary">Scooter</span>
+</label>
+<label class="border-2 border-outline-variant/20 p-4 rounded-xl flex flex-col items-center cursor-pointer hover:border-primary/50 transition-all">
+<input class="hidden" name="vtype" type="radio"/>
+<span class="material-symbols-outlined text-on-surface-variant text-3xl mb-2">directions_car</span>
+<span class="font-label-md text-label-md font-medium text-on-surface-variant">Car</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">License Plate Number</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant/30 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-title-lg" type="text" value="MH 12 AB 4567"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Vehicle Make &amp; Model</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant/30 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" type="text" value="Vespa Elettrica 2023"/>
+</div>
+<div class="pt-4">
+<p class="text-label-sm font-label-sm text-on-surface-variant italic mb-6">Updating your vehicle information will trigger a manual verification review by the regional management team.</p>
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-title-lg shadow-lg active:scale-[0.98] transition-all" onclick="toggleDrawer()" type="button">Submit for Verification</button>
+</div>
+</form>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Responsive Pivot) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant/10 px-margin-mobile py-4 flex justify-around items-center z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_moped</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Vehicle</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Earnings</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</button>
+</nav>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('update-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const body = document.body;
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                body.style.overflow = 'auto';
+            }
+        }
+
+        // Simple animation on scroll for bento items
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.editorial-shadow').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

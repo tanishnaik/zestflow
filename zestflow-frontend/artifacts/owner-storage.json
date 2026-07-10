@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:5173",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDc5MjE5NjI1OTliNWI0MmJhYzZkYiIsInJvbGUiOiJvd25lciIsImVtYWlsIjoiY29kZXhfb3duZXJfMTc4MzA3NTM1MTM4OUB0ZXN0LmNvbSIsImlhdCI6MTc4MzA3NTUxOCwiZXhwIjoxNzgzNjgwMzE4fQ.1VnBXGgUrQRKqEaTClon2DREQRUF70SpjWcXnZj-YTc"
+        },
+        {
+          "name": "user",
+          "value": "{\"_id\":\"6a47921962599b5b42bac6db\",\"name\":\"Codex Owner\",\"email\":\"codex_owner_1783075351389@test.com\",\"phone\":\"8075351389\",\"restaurantId\":\"6a47921962599b5b42bac6dd\",\"createdAt\":\"2026-07-03T10:42:33.154Z\",\"updatedAt\":\"2026-07-03T10:42:33.414Z\",\"__v\":0,\"role\":\"owner\"}"
+        }
+      ]
+    }
+  ]
+}

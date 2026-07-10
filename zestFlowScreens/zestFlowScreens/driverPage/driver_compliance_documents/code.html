@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow | Driver Documents Portal</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#2b4e30",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#706e69",
+                      "surface-container": "#f4ece7",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e9e1dc",
+                      "surface-container-high": "#efe7e1",
+                      "inverse-on-surface": "#f7efea",
+                      "surface-container-low": "#faf2ed",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#575651",
+                      "secondary": "#436746",
+                      "on-surface-variant": "#59413a",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#aa3600",
+                      "on-primary-container": "#ffeee9",
+                      "surface-dim": "#e0d9d3",
+                      "surface-bright": "#fff8f4",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "on-primary-fixed-variant": "#822800",
+                      "surface": "#fff8f4",
+                      "secondary-fixed": "#c4edc3",
+                      "on-primary-fixed": "#390c00",
+                      "primary-container": "#c1440e",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#e6e2dc",
+                      "primary": "#9b3100",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#496d4b",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#33302c",
+                      "secondary-container": "#c4edc3",
+                      "on-tertiary-container": "#f5f1eb",
+                      "outline-variant": "#e1bfb5",
+                      "primary-fixed": "#ffdbcf",
+                      "on-surface": "#1e1b18",
+                      "inverse-primary": "#ffb59c",
+                      "on-secondary-fixed": "#002108",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "outline": "#8d7168",
+                      "on-background": "#1e1b18",
+                      "primary-fixed-dim": "#ffb59c",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#fff8f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "container-max": "1280px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "stack-xl": "64px",
+                      "unit": "4px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["newsreader"],
+                      "body-md": ["hankenGrotesk"],
+                      "label-md": ["hankenGrotesk"],
+                      "title-lg": ["hankenGrotesk"],
+                      "body-lg": ["hankenGrotesk"],
+                      "headline-md": ["newsreader"],
+                      "display-lg-mobile": ["newsreader"],
+                      "label-sm": ["hankenGrotesk"],
+                      "display-lg": ["newsreader"]
+              },
+              "fontSize": {
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .drag-over {
+            border-color: #9b3100 !important;
+            background-color: #ffdbcf !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-fixed selection:text-primary">
+<!-- Top Navigation Bar -->
+<header class="bg-surface sticky top-0 z-50 w-full flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-headline-md md:text-display-lg text-primary">ZestFlow</span>
+<div class="hidden md:flex gap-6 ml-8">
+<a class="text-primary font-bold border-b-2 border-primary cursor-pointer active:opacity-80 transition-colors duration-200" href="#">Documents</a>
+<a class="text-on-surface-variant font-medium hover:text-primary-container cursor-pointer active:opacity-80 transition-colors duration-200" href="#">Vehicles</a>
+<a class="text-on-surface-variant font-medium hover:text-primary-container cursor-pointer active:opacity-80 transition-colors duration-200" href="#">Earnings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary cursor-pointer hover:text-primary-container">notifications</button>
+<button class="material-symbols-outlined text-primary cursor-pointer hover:text-primary-container">settings</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline/20">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a professional driver in a clean, modern attire. Soft high-key lighting, editorial food service aesthetic, cream and terracotta color palette. Warm, welcoming expression, high-resolution photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxKOoTi2JeuzD74EHE9UxPJ5mFUiykyV_ijz_dnrAk9rPeKpNapcwpwBgamEhwerAGBdMptgV3bNoYZmHfT0_k9WaIzW8da4hc5JNfR-7gjeGUvutQQKqvpmgeg4r0uvLWQWZmD8hGAboDqv0TnxA-E9lXbLEOAsnjuxPilSNV0apERa5ezEVP622wiVmWX27eUtsIfkEYomA1aN6ORT7Busslm-k_O-qDIEb3VeJp1SbpJ1aTMw9wPPJOmV9iqmQV4LzpWbfbBHPB"/>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-xl">
+<!-- Header Section -->
+<section class="mb-stack-xl flex flex-col md:flex-row justify-between items-end gap-stack-md">
+<div class="max-w-2xl">
+<h1 class="font-headline-md text-headline-md md:text-display-lg text-on-surface mb-2">Compliance Portal</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your credentials and keep your status active. Verified documents ensure seamless operation within the ZestFlow logistics network.</p>
+</div>
+<div class="hidden md:block">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    Tier 1 Certified Driver
+                </span>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Document List (Bento-style Cards) -->
+<div class="lg:col-span-7 grid grid-cols-1 gap-stack-md">
+<!-- Driver's License Card -->
+<div class="bg-surface-container-low rounded-[24px] p-6 border border-outline-variant/10 flex flex-col md:flex-row gap-6 items-start hover:bg-surface-container transition-all duration-300">
+<div class="w-full md:w-48 h-32 rounded-xl overflow-hidden bg-surface-dim relative group">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A macro photograph of a driver's license card on a minimalist cream background. High-end editorial lighting with soft shadows. Sophisticated color palette focusing on warm neutrals and terracotta accents. Professional and clean presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPmQ5BMHYO2Vx1E8IaN_L-TUxP2uhk8dirB5INdVUI5GlOH14bbzVfObiCyOWdqvCb65Sz0llWTergZeSMQPVEQbPnhKmNnHpC1ChCcSNY60kEDeu0d83hfgBC1SAZI32Wu_CRhaT5595MTDr_TQm_VYHDdsnOVcz6INH9076kM87YeVsknho_GtKxKJKmrYV0M4-4vG1tzY4ngl4bnGhD4qgk1IkLIQA3h0i-CfKXRgHZV0t3HdMJ5bu9dn9ToGe5PqFOnTznabgE"/>
+<div class="absolute inset-0 flex items-center justify-center bg-on-surface/5 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-between h-full py-1">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Driver's License</h3>
+<span class="flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Verified
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Expires: Oct 12, 2026 • Issued by DMV NY</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-white font-label-md text-label-md px-6 py-2 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Update</button>
+<button class="border border-outline/30 text-on-surface-variant font-label-md text-label-md px-6 py-2 rounded-full hover:bg-surface-container-high transition-colors">View Details</button>
+</div>
+</div>
+</div>
+<!-- Insurance Card -->
+<div class="bg-surface-container-low rounded-[24px] p-6 border border-outline-variant/10 flex flex-col md:flex-row gap-6 items-start hover:bg-surface-container transition-all duration-300 relative overflow-hidden">
+<!-- Warning Glow -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-error/5 blur-3xl pointer-events-none"></div>
+<div class="w-full md:w-48 h-32 rounded-xl overflow-hidden bg-surface-dim relative group">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Close-up shot of an insurance policy document with focus on 'Vehicle Insurance' heading. Editorial aesthetic, warm natural lighting, soft focus background with cream textures. Modern minimalist layout with terracotta highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3i27JTziBJJyIVjSSZXZJR2g62QrNY9-fbtpMOb7amX0FVH2bO4CsVaMj8J-mT6ASzkWmK_IFWGs11wkUnnl-nxFMUqpUz751GqXYbLAiAyDb9qd31HjhmU3uzJsYTlI5TKGEtYwMlPJBnME1m-CKZVuOTFSssrUtEPGBc6uEeu17oVDamqjsOo1HVwwmQaShBIbOZF1eWKY5T5z_ubA7kSxzQ1Gy9xKa0zvnA795utag1fFYiLG1AIabCuo1_YsHcjC_32B4O9Bp"/>
+<div class="absolute inset-0 flex items-center justify-center bg-on-surface/5 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-between h-full py-1">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Auto Insurance</h3>
+<span class="flex items-center gap-1 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+                                    Expiring Soon
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Expires in 14 days • Policy #AK-92881-Z</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-white font-label-md text-label-md px-6 py-2 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Renew Policy</button>
+</div>
+</div>
+</div>
+<!-- Registration Card -->
+<div class="bg-surface-container-low rounded-[24px] p-6 border border-outline-variant/10 flex flex-col md:flex-row gap-6 items-start hover:bg-surface-container transition-all duration-300 opacity-80">
+<div class="w-full md:w-48 h-32 rounded-xl border-2 border-dashed border-outline-variant/40 flex items-center justify-center bg-surface-container-lowest">
+<span class="material-symbols-outlined text-outline-variant text-4xl">cloud_upload</span>
+</div>
+<div class="flex-1 flex flex-col justify-between h-full py-1">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Vehicle Registration</h3>
+<span class="flex items-center gap-1 text-on-surface-variant/60 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">pending</span>
+                                    Missing
+                                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Required for fleet access. Please upload current year registration.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-white font-label-md text-label-md px-6 py-2 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Upload Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Drag & Drop Sidebar -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<div class="bg-white rounded-[24px] p-10 border-2 border-dashed border-outline-variant/40 flex flex-col items-center justify-center text-center transition-all duration-300 min-h-[400px]" id="drop-area">
+<div class="w-20 h-20 rounded-full bg-primary-fixed/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">document_scanner</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Upload New Scan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 px-8">Drag and drop your document here, or click to browse files. Supports PDF, JPG, and PNG up to 10MB.</p>
+<input accept="image/*,application/pdf" class="hidden" id="fileElem" multiple="" onchange="handleFiles(this.files)" type="file"/>
+<button class="bg-primary text-white font-label-md text-label-md px-8 py-3 rounded-full hover:bg-on-primary-fixed-variant transition-transform active:scale-95" onclick="document.getElementById('fileElem').click()">Select Files</button>
+<div class="mt-12 w-full max-w-xs">
+<p class="font-label-sm text-label-sm text-outline mb-4 uppercase tracking-wider">Guidelines</p>
+<ul class="text-left space-y-3">
+<li class="flex gap-3 text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+                                Full document visible
+                            </li>
+<li class="flex gap-3 text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+                                Text is sharp and readable
+                            </li>
+<li class="flex gap-3 text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+                                Neutral, flat background
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Recent Activity/Status Summary -->
+<div class="bg-surface-container-high rounded-[24px] p-8">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-6">System Health</h4>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Overall Status</span>
+<span class="text-secondary font-bold font-label-md">Operational</span>
+</div>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+<div class="bg-secondary w-[85%] h-full rounded-full"></div>
+</div>
+<div class="pt-4 border-t border-outline-variant/20">
+<p class="font-label-sm text-label-sm text-outline mb-4 uppercase">Notifications</p>
+<div class="flex gap-4 items-start mb-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary flex-shrink-0"></div>
+<p class="font-body-md text-body-md text-on-surface">Your Background Check was successfully completed on July 20.</p>
+</div>
+<div class="flex gap-4 items-start">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary flex-shrink-0"></div>
+<p class="font-body-md text-body-md text-on-surface">Annual Vehicle Inspection due in 30 days.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="mt-stack-xl border-t border-outline-variant/10 py-10 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-headline-sm text-on-surface-variant opacity-50">ZestFlow</span>
+<p class="font-label-sm text-label-sm text-outline">© 2024 Logistics Admin Portal. All documents encrypted.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Drag and Drop Logic
+        let dropArea = document.getElementById('drop-area');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropArea.classList.add('drag-over');
+        }
+
+        function unhighlight(e) {
+            dropArea.classList.remove('drag-over');
+        }
+
+        dropArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            let dt = e.dataTransfer;
+            let files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            ([...files]).forEach(uploadFile);
+        }
+
+        function uploadFile(file) {
+            console.log('Uploading file:', file.name);
+            // Visual feedback
+            const originalContent = dropArea.innerHTML;
+            dropArea.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p class="font-headline-sm text-on-surface">Uploading ${file.name}...</p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                dropArea.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-white text-3xl">check</span>
+                        </div>
+                        <p class="font-headline-sm text-on-surface">Upload Complete!</p>
+                        <button onclick="location.reload()" class="mt-4 text-primary font-label-md">Refresh to see changes</button>
+                    </div>
+                `;
+            }, 2000);
+        }
+    </script>
+</body></html>

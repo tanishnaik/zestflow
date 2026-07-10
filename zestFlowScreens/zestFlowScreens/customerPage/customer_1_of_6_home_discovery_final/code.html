@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Premium Indian Food Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg": [
+                              "Newsreader"
+                      ],
+                      "headline-md": [
+                              "Newsreader"
+                      ],
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #FBF7F1; /* Fallback */
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Hide scrollbar for category nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-40 bg-background/95 backdrop-blur-md shadow-sm transition-all duration-300" id="global-nav">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<a class="text-title-lg font-headline-sm text-primary tracking-tight" href="#">ZestFlow</a>
+</div>
+<!-- Location Pill -->
+<div class="hidden md:flex items-center bg-surface-container-high rounded-full px-4 py-2 gap-2 cursor-pointer hover:bg-surface-variant transition-colors shadow-sm">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Mumbai, India</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-label-md font-label-md text-primary border-b-2 border-primary font-bold pb-1 hover:text-primary transition-colors opacity-80" href="#">Explore</a>
+<a class="text-label-md font-label-md text-on-surface-variant pb-1 hover:text-primary transition-colors" href="#">Orders</a>
+<a class="text-label-md font-label-md text-on-surface-variant pb-1 hover:text-primary transition-colors" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="shopping_bag" class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Mobile Location Pill (Fixed below nav) -->
+<div class="md:hidden sticky top-[68px] w-full z-30 bg-background/90 backdrop-blur-md px-margin-mobile py-2 border-b border-surface-container-high flex justify-center">
+<div class="flex items-center bg-surface-container-high rounded-full px-4 py-2 gap-2 cursor-pointer shadow-sm">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Mumbai, India</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<main class="w-full">
+<!-- Hero: The Curated Edit -->
+<section class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg md:py-stack-xl flex flex-col items-center">
+<header class="text-center mb-stack-lg max-w-2xl">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-background mb-4">The Curated Edit</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant">A handpicked selection of exceptional culinary experiences, defined by heritage and executed with editorial precision.</p>
+</header>
+<!-- Hero Bento Grid -->
+<div class="w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Feature 1 (Large) -->
+<div class="md:col-span-8 group cursor-pointer relative rounded-xl overflow-hidden shadow-sm bg-surface-container hover:shadow-md transition-shadow duration-300 min-h-[400px] md:min-h-[500px]">
+<div class="absolute inset-0 z-0">
+<img alt="Featured Cuisine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end editorial food photography shot of a rich, vibrant North Indian Thali setting. The composition is asymmetrical, shot from a slightly elevated angle against a dark, moody background. Warm, terracotta accents and soft, directional lighting highlight the textures of the curries, naan, and rice. The style is premium and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBANYdNy8PIxJ4XTgowihale2A3l1xC3NN2lmJRmZ8YZ2H2zfjLVojGzp7GrQbJci0PO8GUoBdpwM1PAhniTxrcxU8qsjxjFbs55Ua6rtfdTLhwkqQYMjCPPua84ietVilVL83i4tkJgoqQWUDjZ1wsHnZDkOzVafjtuT3qOfM2N4H2ogODoTnWFGttEMEdMZVPk4XBXFhWniTBSs1PqjPi1PbpmDzUYaGeKVgk8IGE8YubY8GwUn7SR1gLAHu7j_Wbg6uyFsYHZ5H1"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+<div class="absolute bottom-0 left-0 p-stack-md md:p-stack-lg z-20 w-full">
+<span class="inline-block px-3 py-1 bg-surface/20 backdrop-blur-md rounded-full text-label-sm font-label-sm text-on-primary mb-3 border border-white/10 uppercase tracking-widest">Heritage Collection</span>
+<h2 class="text-headline-md font-headline-md text-on-primary mb-2 drop-shadow-md">Awadh Royal Kitchen</h2>
+<p class="text-body-md font-body-md text-surface-container line-clamp-2 max-w-lg">Centuries-old recipes, slow-cooked to perfection. A testament to culinary artistry.</p>
+</div>
+</div>
+<!-- Feature 2 & 3 (Stacked vertically on desktop) -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="group cursor-pointer relative rounded-xl overflow-hidden shadow-sm bg-surface-container flex-1 min-h-[200px]">
+<div class="absolute inset-0 z-0">
+<img alt="Featured Cuisine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up editorial shot of delicate, translucent South Indian Appams served with a creamy stew. The lighting is bright and high-key, creating a clean, modern aesthetic. The focus is incredibly sharp on the texture of the Appam, with the background softly blurred in a bright cream tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAadJLzAFAvHrNzaq0hXosIG28F5mtZMqpdBrg3mawbSTqTtT5eBjSfymjOD-MKjMlgcdfq3zd5Qu6k3OV7Ft90vHBvhFDAPEDVPB3YPaptAjCUAkMp4Yx_HNiyQJ5NE3QqBvv28Qj3TW7kQI9ecaqf7VcQ2Rl_jN5DU4IJPPIaA-RHa148l5fQw2Blk3Qr8IRcA5EalUcbImCBRUHjLO_M968-rA2kwH3jzPeUAJSYQA0iYL3cVW-xfLV8OCSAQw2l0qMkkALtUlWe"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+<div class="absolute bottom-0 left-0 p-stack-md z-20 w-full">
+<span class="text-label-sm font-label-sm text-primary-fixed-dim uppercase tracking-widest mb-1 block">Coastal</span>
+<h3 class="text-title-lg font-headline-sm text-on-primary">The Malabar Spice</h3>
+</div>
+</div>
+<div class="group cursor-pointer relative rounded-xl overflow-hidden shadow-sm bg-surface-container flex-1 min-h-[200px]">
+<div class="absolute inset-0 z-0">
+<img alt="Featured Cuisine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern, deconstructed presentation of a classic Indian street food dish, perhaps Chaat. Served on a minimalist ceramic plate against a textured neutral stone background. The styling is avant-garde, emphasizing geometry and negative space. High contrast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkTRALyHUdz4vVW4d8EYfVHacW6mYtsmEm5mM1xUj1aqILv2-SC8x5jcWbAONFCHzqQgGjzeuo9obPxJGSna-xiRIkzWo1g1vwJ-T-KxDloFR14njNyy4iD3yIYyUmgfHJ7mPiLbzyBSN5aIigOHY9o1gm3Q8DIefpKt19Va_mxT_iMB1C_5J2gdLAim7eex6wY63fy7GBtuj45h5KBbxlUQYykY9rNO7N7Y51WO0umiqz9AL6XzviXecQ9I0FoQs7qTdcDyqebazU"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+<div class="absolute bottom-0 left-0 p-stack-md z-20 w-full">
+<span class="text-label-sm font-label-sm text-primary-fixed-dim uppercase tracking-widest mb-1 block">Avant-Garde</span>
+<h3 class="text-title-lg font-headline-sm text-on-primary">Modernist Chaat</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Category Nav -->
+<div class="sticky top-[68px] md:top-[72px] z-30 w-full bg-background/80 backdrop-blur-xl border-y border-surface-container-high py-3">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex overflow-x-auto no-scrollbar gap-3 items-center">
+<button class="shrink-0 px-5 py-2 rounded-full bg-on-background text-background text-label-md font-label-md transition-colors">All</button>
+<button class="shrink-0 px-5 py-2 rounded-full border border-tertiary-fixed-dim text-on-surface-variant text-label-md font-label-md hover:border-outline hover:text-on-background transition-colors bg-surface-container-lowest">North Indian</button>
+<button class="shrink-0 px-5 py-2 rounded-full border border-tertiary-fixed-dim text-on-surface-variant text-label-md font-label-md hover:border-outline hover:text-on-background transition-colors bg-surface-container-lowest">South Indian</button>
+<button class="shrink-0 px-5 py-2 rounded-full border border-tertiary-fixed-dim text-on-surface-variant text-label-md font-label-md hover:border-outline hover:text-on-background transition-colors bg-surface-container-lowest">Biryani</button>
+<button class="shrink-0 px-5 py-2 rounded-full border border-tertiary-fixed-dim text-on-surface-variant text-label-md font-label-md hover:border-outline hover:text-on-background transition-colors bg-surface-container-lowest">Street Food</button>
+<button class="shrink-0 px-5 py-2 rounded-full border border-tertiary-fixed-dim text-on-surface-variant text-label-md font-label-md hover:border-outline hover:text-on-background transition-colors bg-surface-container-lowest">Desserts</button>
+<button class="shrink-0 px-5 py-2 rounded-full border border-tertiary-fixed-dim text-on-surface-variant text-label-md font-label-md hover:border-outline hover:text-on-background transition-colors bg-surface-container-lowest">Healthy</button>
+</div>
+</div>
+</div>
+<!-- Top Kitchens Grid -->
+<section class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-xl">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-background">Top Kitchens</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Acclaimed establishments delivering near you.</p>
+</div>
+<button class="hidden md:flex items-center text-label-md font-label-md text-primary hover:text-primary-container transition-colors group">
+                    See All <span class="material-symbols-outlined ml-1 text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Restaurant Card 1 -->
+<article class="group flex flex-col bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container-low">
+<img alt="Restaurant Image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A beautifully plated portion of fragrant Dum Biryani served in a traditional clay pot (handi). The steam is visible, and the lighting is warm, emphasizing the rich colors of the saffron rice and tender meat. The setting is a rustic chic wooden table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2Y9JS7EaW68_-CvTyyEOFaHaTNP4nAfF2o9TLOxMGXfKGNwm6DepbypcRBZMEK-Z-HKxhhJhYhB3d5-tRDcez1PTLO2Tp4jGFc4w5ABX61kxRf1xyd4_yVlgOvI9bAs61-pLNlV6BQOXSA7EKcn3pLo3PbFTTvb3evao_mBVUVcl6X_OV5Uq58ZCt5lLepgIWZVphIGC14KF3ESZZNzyS0l0QVXVrqjX6CfCzXvn6ljWcgtHOQjzDtbI0tJ6TuLQ6Hmx-pzKkfeo6"/>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm rounded-full p-2 shadow-sm cursor-pointer hover:bg-surface-container-lowest transition-colors">
+<span class="material-symbols-outlined text-outline text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-title-lg font-headline-sm text-on-background line-clamp-1 group-hover:text-primary transition-colors">Nawab's Handi</h3>
+<div class="flex items-center gap-1 bg-surface-container rounded-full px-2 py-1">
+<span class="material-symbols-outlined text-[14px] text-surface-tint" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-label-sm text-on-background">4.8</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-1 mb-4">Authentic Hyderabadi Biryani</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center text-label-sm font-label-sm text-tertiary-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>35-45 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>2.4 km</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Restaurant Card 2 -->
+<article class="group flex flex-col bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container-low">
+<img alt="Restaurant Image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A minimalist overhead shot of vibrant green Palak Paneer in a modern ceramic bowl, accompanied by perfectly blistered Garlic Naan. The surface is a clean white marble. High-end restaurant food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd45-h7jUPyuYkXDTkVGeO8SZIx5oeawfkEiSs2TRKR1nCmRPbcmjJtLDwAQof7_upr5HI446kdq1vlE9iCytHW41OzGkSULP31JytAl7Zp6Q4Ny_m_Dn6VwvGG9tAwg7NLM568fo-hNlOnu0r6ytm0yp3-pjBQgMsIloYDzDVAW_WTOWBfmdEN-OwndWaV-e-hbxke7rtStLt7JS6Le4HSHvRhy4psYLuIu-EscUtPECnvh8xtBPEDvMVJ3o7Fve5HU-QWjIyqc0J"/>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-title-lg font-headline-sm text-on-background line-clamp-1 group-hover:text-primary transition-colors">The Green Leaf</h3>
+<div class="flex items-center gap-1 bg-surface-container rounded-full px-2 py-1">
+<span class="material-symbols-outlined text-[14px] text-surface-tint" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-label-sm text-on-background">4.6</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-1 mb-4">Elevated Vegetarian Classics</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center text-label-sm font-label-sm text-tertiary-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>25-35 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>1.8 km</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Restaurant Card 3 -->
+<article class="group flex flex-col bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 overflow-hidden hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-300">
+<div class="relative w-full aspect-[4/3] overflow-hidden bg-surface-container-low">
+<img alt="Restaurant Image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stylized image of crispy golden Dosa served on a fresh banana leaf, with small stainless steel bowls of colorful chutneys and sambar. Bright, natural daylight setting, emphasizing freshness and authenticity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpwnKWlk_vng-WszUQnuA5Bo5R-uiMLq495-3Hqddf5KZ-rBEyan4U3MFhX1kfnMzjVvzmUEuDpJslY47xjxdNYnfV5SN00T0I6yrYMC7ZE9y6a6N7NWc2t-DDzhjbDhhYIopdf8VuuURCWZhRj5WZlHsHo3W507hkcSPRpzzcXjchJoHm5aKUa_kXkZTW2lLn5NxhyfSunbyKr-2LXXzrolukH0YDPBYkn-41GTKtViJrvI6YYGlBdzRBo7RroOrJEFcZ0oHB48UF"/>
+</div>
+<div class="p-5 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-title-lg font-headline-sm text-on-background line-clamp-1 group-hover:text-primary transition-colors">Dakshin Diaries</h3>
+<div class="flex items-center gap-1 bg-surface-container rounded-full px-2 py-1">
+<span class="material-symbols-outlined text-[14px] text-surface-tint" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-sm font-label-sm text-on-background">4.9</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-1 mb-4">South Indian Heritage</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center text-label-sm font-label-sm text-tertiary-container">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>40-50 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>3.2 km</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Mobile See All Button -->
+<button class="md:hidden mt-stack-md w-full flex items-center justify-center gap-2 py-3 rounded-full border border-outline-variant text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">
+                    See All Kitchens
+            </button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface-container dark:bg-surface-dim border-t border-outline-variant shadow-lg rounded-t-xl pb-[calc(12px+env(safe-area-inset-bottom))]">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold scale-95 duration-150 group" href="#">
+<div class="px-4 py-1 rounded-full bg-primary/10 mb-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+</div>
+<span class="text-label-sm font-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high transition-all rounded-lg p-2 group" href="#">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">receipt_long</span>
+<span class="text-label-sm font-label-sm group-hover:text-primary transition-colors">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high transition-all rounded-lg p-2 group" href="#">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary transition-colors">person</span>
+<span class="text-label-sm font-label-sm group-hover:text-primary transition-colors">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="hidden md:flex flex-col items-center w-full px-margin-desktop max-w-container-max mx-auto text-center full-width py-stack-xl border-t border-outline-variant dark:border-on-tertiary-fixed-variant bg-surface-container-lowest dark:bg-on-background mt-stack-xl pb-[calc(64px+env(safe-area-inset-bottom))]">
+<div class="mb-stack-md">
+<span class="text-headline-md font-headline-md text-primary">ZestFlow</span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-stack-lg">
+<a class="text-on-surface-variant dark:text-tertiary-fixed-dim text-label-sm font-label-sm hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant dark:text-tertiary-fixed-dim text-label-sm font-label-sm hover:text-primary transition-colors" href="#">Partner with Us</a>
+<a class="text-on-surface-variant dark:text-tertiary-fixed-dim text-label-sm font-label-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-tertiary-fixed-dim text-label-sm font-label-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant dark:text-tertiary-fixed-dim">
+            © 2024 ZestFlow. Crafted for the Discerning Palate.
+        </p>
+</footer>
+</body></html>

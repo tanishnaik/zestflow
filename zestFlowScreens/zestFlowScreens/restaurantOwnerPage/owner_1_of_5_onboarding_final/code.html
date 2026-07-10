@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Restaurant Onboarding - ZestFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg": [
+                              "Newsreader"
+                      ],
+                      "headline-md": [
+                              "Newsreader"
+                      ],
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #FBF7F1; /* Level 0 Base Cream */
+        }
+        
+        /* Ensure proper font rendering */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Form elements styling */
+        input[type="text"], input[type="email"], select, textarea {
+            background-color: #fff8f4; /* surface */
+            border-color: #e1bfb5; /* outline-variant */
+            color: #1e1b18; /* on-surface */
+        }
+        input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+            border-color: #9b3100; /* primary */
+            box-shadow: 0 0 0 1px #9b3100;
+        }
+        
+        /* Checkbox/Radio */
+        input[type="checkbox"], input[type="radio"] {
+            color: #9b3100; /* primary */
+            border-color: #e1bfb5; /* outline-variant */
+        }
+        input[type="checkbox"]:focus, input[type="radio"]:focus {
+             box-shadow: 0 0 0 2px #ffdbcf; /* primary-fixed */
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e9e1dc;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e1bfb5;
+        }
+        
+        /* Subtle Depth for Cards */
+        .card-elevation {
+            background-color: #ffffff;
+            border: 1px solid rgba(89, 65, 58, 0.05); /* 5% on-surface-variant (Ink) */
+        }
+        
+        /* Large Low Shadow */
+        .shadow-ambient {
+             box-shadow: 0 20px 40px -10px rgba(89, 65, 58, 0.06);
+        }
+
+        .filter-chip {
+            border: 1px solid rgba(89, 65, 58, 0.2);
+            background-color: transparent;
+            color: #59413a;
+            transition: all 0.2s ease;
+        }
+        .filter-chip:hover {
+            border-color: rgba(89, 65, 58, 0.4);
+        }
+        
+        .filter-chip-active {
+            background-color: #59413a;
+            border-color: #59413a;
+            color: #ffffff;
+        }
+      </style>
+</head>
+<body class="font-body-md text-body-md text-on-background min-h-screen flex antialiased">
+<!-- Top Navigation (Suppressed for Onboarding - keeping simple logo anchor) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-md bg-background/80 backdrop-blur-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight font-bold">
+            ZestFlow
+        </div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant">Step 1 of 5</span>
+</div>
+</header>
+<div class="flex w-full mt-24">
+<!-- Sidebar Progress -->
+<aside class="hidden lg:block w-72 shrink-0 pl-margin-desktop py-stack-xl relative">
+<div class="sticky top-32">
+<h2 class="font-headline-sm text-headline-sm text-on-background mb-stack-lg">Onboarding</h2>
+<nav aria-label="Progress">
+<ol class="overflow-hidden" role="list">
+<li class="relative pb-10">
+<div aria-hidden="true" class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-primary"></div>
+<a aria-current="step" class="relative flex items-start group" href="#">
+<span aria-hidden="true" class="h-9 items-center flex">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-primary rounded-full">
+<span class="material-symbols-outlined text-on-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</span>
+</span>
+<span class="ml-4 min-w-0 flex flex-col">
+<span class="font-title-lg text-title-lg text-primary tracking-wide">Identity</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Establish your brand</span>
+</span>
+</a>
+</li>
+<li class="relative pb-10">
+<div aria-hidden="true" class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-outline-variant/30"></div>
+<a class="relative flex items-start group" href="#">
+<span aria-hidden="true" class="h-9 items-center flex">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-surface-container-high rounded-full border-2 border-outline-variant/50 group-hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">location_on</span>
+</span>
+</span>
+<span class="ml-4 min-w-0 flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface-variant group-hover:text-on-background">Location</span>
+<span class="font-body-md text-body-md text-on-surface-variant/70">Address &amp; Hours</span>
+</span>
+</a>
+</li>
+<li class="relative pb-10">
+<div aria-hidden="true" class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-outline-variant/30"></div>
+<a class="relative flex items-start group" href="#">
+<span aria-hidden="true" class="h-9 items-center flex">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-surface-container-high rounded-full border-2 border-outline-variant/50 group-hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">menu_book</span>
+</span>
+</span>
+<span class="ml-4 min-w-0 flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface-variant group-hover:text-on-background">Menu</span>
+<span class="font-body-md text-body-md text-on-surface-variant/70">Initial offerings</span>
+</span>
+</a>
+</li>
+<li class="relative pb-10">
+<div aria-hidden="true" class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-outline-variant/30"></div>
+<a class="relative flex items-start group" href="#">
+<span aria-hidden="true" class="h-9 items-center flex">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-surface-container-high rounded-full border-2 border-outline-variant/50 group-hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">image</span>
+</span>
+</span>
+<span class="ml-4 min-w-0 flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface-variant group-hover:text-on-background">Visuals</span>
+<span class="font-body-md text-body-md text-on-surface-variant/70">Photos &amp; Branding</span>
+</span>
+</a>
+</li>
+<li class="relative">
+<a class="relative flex items-start group" href="#">
+<span aria-hidden="true" class="h-9 items-center flex">
+<span class="relative z-10 w-8 h-8 flex items-center justify-center bg-surface-container-high rounded-full border-2 border-outline-variant/50 group-hover:border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">verified</span>
+</span>
+</span>
+<span class="ml-4 min-w-0 flex flex-col">
+<span class="font-title-lg text-title-lg text-on-surface-variant group-hover:text-on-background">Review</span>
+<span class="font-body-md text-body-md text-on-surface-variant/70">Final confirmation</span>
+</span>
+</a>
+</li>
+</ol>
+</nav>
+</div>
+</aside>
+<!-- Main Form Content Canvas -->
+<main class="flex-1 px-margin-mobile md:px-gutter lg:pr-margin-desktop py-stack-xl max-w-[800px] mx-auto w-full">
+<div class="mb-stack-xl text-center md:text-left">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-stack-sm">Establish Your Identity</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Craft the foundational story of your establishment. This defines how you are presented to discerning guests on the platform.</p>
+</div>
+<form action="#" class="space-y-stack-xl" method="POST">
+<!-- Section: Naming & Basics -->
+<section class="card-elevation rounded-xl p-6 md:p-8 shadow-ambient">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-stack-md border-b border-outline-variant/20 pb-4">Core Details</h3>
+<div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+<div class="sm:col-span-6">
+<label class="block font-label-md text-label-md text-on-background mb-2" for="restaurant-name">Establishment Name</label>
+<div class="mt-1">
+<input autocomplete="organization" class="block w-full rounded-md shadow-sm sm:text-sm px-4 py-3 font-body-md placeholder:text-on-surface-variant/50" id="restaurant-name" name="restaurant-name" placeholder="e.g., The Rustic Hearth" type="text"/>
+</div>
+</div>
+<div class="sm:col-span-6">
+<label class="block font-label-md text-label-md text-on-background mb-2" for="short-description">Tagline or Short Description</label>
+<div class="mt-1">
+<input class="block w-full rounded-md shadow-sm sm:text-sm px-4 py-3 font-body-md placeholder:text-on-surface-variant/50" id="short-description" name="short-description" placeholder="e.g., Artisanal wood-fired cuisine" type="text"/>
+</div>
+<p class="mt-2 text-sm text-on-surface-variant/70">A brief statement summarizing your concept (max 50 characters).</p>
+</div>
+</div>
+</section>
+<!-- Section: Cuisine Categories (Bento-ish Grid) -->
+<section class="space-y-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-1">Cuisine Category</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Select the primary category that best describes your offering.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Category Option -->
+<label class="relative flex cursor-pointer rounded-lg border bg-surface-container-lowest p-4 shadow-sm focus:outline-none border-outline-variant/30 hover:border-outline-variant transition-colors group">
+<input aria-describedby="cuisine-type-0-description-0 cuisine-type-0-description-1" aria-labelledby="cuisine-type-0-label" class="sr-only" name="cuisine-type" type="radio" value="fine-dining"/>
+<span class="flex flex-1">
+<span class="flex flex-col text-center w-full items-center justify-center gap-2">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary transition-colors">wine_bar</span>
+<span class="block font-label-md text-label-md text-on-background" id="cuisine-type-0-label">Fine Dining</span>
+</span>
+</span>
+<!-- Active indicator -->
+<span aria-hidden="true" class="pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent"></span>
+</label>
+<!-- Category Option -->
+<label class="relative flex cursor-pointer rounded-lg border bg-surface-container-lowest p-4 shadow-sm focus:outline-none border-outline-variant/30 hover:border-outline-variant transition-colors group">
+<input class="sr-only" name="cuisine-type" type="radio" value="casual"/>
+<span class="flex flex-1">
+<span class="flex flex-col text-center w-full items-center justify-center gap-2">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary transition-colors">local_cafe</span>
+<span class="block font-label-md text-label-md text-on-background">Casual Dining</span>
+</span>
+</span>
+<span aria-hidden="true" class="pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent"></span>
+</label>
+<!-- Category Option (Active Example) -->
+<label class="relative flex cursor-pointer rounded-lg border bg-primary-container p-4 shadow-sm focus:outline-none border-primary ring-1 ring-primary group">
+<input checked="" class="sr-only" name="cuisine-type" type="radio" value="contemporary"/>
+<span class="flex flex-1">
+<span class="flex flex-col text-center w-full items-center justify-center gap-2">
+<span class="material-symbols-outlined text-3xl text-on-primary-container" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="block font-label-md text-label-md text-on-primary-container font-bold">Contemporary</span>
+</span>
+</span>
+</label>
+<!-- Category Option -->
+<label class="relative flex cursor-pointer rounded-lg border bg-surface-container-lowest p-4 shadow-sm focus:outline-none border-outline-variant/30 hover:border-outline-variant transition-colors group">
+<input class="sr-only" name="cuisine-type" type="radio" value="street-food"/>
+<span class="flex flex-1">
+<span class="flex flex-col text-center w-full items-center justify-center gap-2">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary transition-colors">fastfood</span>
+<span class="block font-label-md text-label-md text-on-background">Street Food</span>
+</span>
+</span>
+<span aria-hidden="true" class="pointer-events-none absolute -inset-px rounded-lg border-2 border-transparent"></span>
+</label>
+</div>
+</section>
+<!-- Section: Culinary Philosophy -->
+<section class="card-elevation rounded-xl p-6 md:p-8 shadow-ambient">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-4">Culinary Philosophy</h3>
+<div class="mb-6">
+<label class="block font-label-md text-label-md text-on-background mb-2" for="philosophy">The Story Behind the Menu</label>
+<div class="mt-1">
+<textarea class="shadow-sm block w-full sm:text-sm rounded-md px-4 py-3 font-body-md placeholder:text-on-surface-variant/50" id="philosophy" name="philosophy" placeholder="Describe your approach to sourcing ingredients, cooking techniques, and the overall experience you aim to provide..." rows="4"></textarea>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-background mb-3">Key Attributes (Select up to 3)</label>
+<div class="flex flex-wrap gap-2">
+<button class="filter-chip filter-chip-active px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Farm to Table</button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Plant-Based Focus</button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Heritage Recipes</button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Locally Sourced</button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Zero Waste</button>
+<button class="filter-chip filter-chip-active px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Chef Driven</button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-sm text-label-sm" type="button">Fusion</button>
+</div>
+</div>
+</section>
+<!-- Section: Price Tier -->
+<section class="space-y-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-1">Price Tier</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Set expectations for average spend per person.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-2 flex flex-col md:flex-row gap-2 border border-outline-variant/20">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="price-tier" type="radio" value="1"/>
+<div class="rounded-lg py-4 px-3 text-center transition-all peer-checked:bg-white peer-checked:shadow-sm peer-checked:border peer-checked:border-outline-variant/30 hover:bg-surface-variant/50">
+<span class="block font-headline-sm text-headline-sm text-on-surface-variant mb-1">$</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Accessible</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="price-tier" type="radio" value="2"/>
+<div class="rounded-lg py-4 px-3 text-center transition-all peer-checked:bg-white peer-checked:shadow-ambient peer-checked:border peer-checked:border-outline-variant/30 hover:bg-surface-variant/50">
+<span class="block font-headline-sm text-headline-sm text-primary mb-1">$$</span>
+<span class="block font-label-sm text-label-sm text-on-background font-bold">Moderate</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="price-tier" type="radio" value="3"/>
+<div class="rounded-lg py-4 px-3 text-center transition-all peer-checked:bg-white peer-checked:shadow-sm peer-checked:border peer-checked:border-outline-variant/30 hover:bg-surface-variant/50">
+<span class="block font-headline-sm text-headline-sm text-on-surface-variant mb-1">$$$</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Premium</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="price-tier" type="radio" value="4"/>
+<div class="rounded-lg py-4 px-3 text-center transition-all peer-checked:bg-white peer-checked:shadow-sm peer-checked:border peer-checked:border-outline-variant/30 hover:bg-surface-variant/50">
+<span class="block font-headline-sm text-headline-sm text-on-surface-variant mb-1">$$$$</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Exclusive</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="pt-8 flex justify-between items-center border-t border-outline-variant/20">
+<button class="text-on-surface-variant hover:text-on-background font-label-md text-label-md px-4 py-2 transition-colors" type="button">
+                        Save as Draft
+                    </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3 rounded-full hover:bg-primary/90 transition-colors shadow-sm inline-flex items-center gap-2" type="submit">
+                        Next: Location
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</main>
+</div>
+</body></html>

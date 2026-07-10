@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - ZestFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["Hanken Grotesk", "sans-serif"],
+                      "label-sm": ["Hanken Grotesk", "sans-serif"],
+                      "body-lg": ["Hanken Grotesk", "sans-serif"],
+                      "display-lg": ["Newsreader", "serif"],
+                      "headline-md": ["Newsreader", "serif"],
+                      "headline-sm": ["Newsreader", "serif"],
+                      "body-md": ["Hanken Grotesk", "sans-serif"],
+                      "title-lg": ["Hanken Grotesk", "sans-serif"],
+                      "display-lg-mobile": ["Newsreader", "serif"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                      "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Base styles to enforce clean typography rendering */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Custom radio button styles for a premium feel */
+        input[type="radio"] {
+            appearance: none;
+            background-color: transparent;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.15em;
+            height: 1.15em;
+            border: 1px solid #8d7168; /* outline color */
+            border-radius: 50%;
+            display: grid;
+            place-content: center;
+        }
+        
+        input[type="radio"]::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--radio-color, #9b3100); /* primary color */
+        }
+        
+        input[type="radio"]:checked::before {
+            transform: scale(1);
+        }
+        
+        input[type="radio"]:checked {
+            border-color: #9b3100;
+        }
+        
+        /* Hide scrollbar for clean horizontal scrolling */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Minimal Header (Transactional Flow - Suppressed Global Nav) -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant py-4 px-margin-mobile md:px-margin-desktop sticky top-0 z-50">
+<div class="max-w-container-max mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button aria-label="Go Back" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div class="font-headline-sm text-headline-sm text-primary tracking-tight">ZestFlow</div>
+</div>
+<div class="font-title-lg text-title-lg text-on-background hidden md:block">
+                Secure Checkout
+            </div>
+<div class="flex items-center gap-2 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">lock</span>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg md:py-stack-xl">
+<div class="md:hidden font-headline-md text-headline-md text-on-background mb-stack-md">
+            Secure Checkout
+        </div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Checkout Steps (8 columns) -->
+<div class="md:col-span-8 flex flex-col gap-stack-lg">
+<!-- STEP 1: Delivery Address -->
+<section class="bg-surface-container-lowest rounded-[24px] border border-outline-variant overflow-hidden">
+<div class="p-stack-md md:p-stack-lg border-b border-outline-variant flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md">1</div>
+<h2 class="font-headline-sm text-headline-sm text-on-background">Delivery Address</h2>
+</div>
+<div class="p-stack-md md:p-stack-lg flex flex-col gap-stack-md">
+<!-- Map Preview -->
+<div class="w-full h-48 md:h-64 rounded-xl overflow-hidden relative border border-outline-variant bg-surface-variant">
+<img alt="Map indicating delivery location" class="w-full h-full object-cover" data-location="Bandra West, Mumbai, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpsnjvF80GClrvIEzNscFjsqhsYryK3dVJi2-jYqfpNhat5nxuisZnast5r6lFU7qGPBjy5mu-hp8A1bPFw5dmee8rh-bsJin-Gsom8lYOSsV6l4iV0VoYzq4iBcshZc2QEx0XKQYJeFwrT7HC-e77GkwAZBbPKK8a4GfcvG7iHoakNLhJnyRgJ1vqUSVU2ccIrX2Z_iTzJ9MT4NAIX0NYzkw3AvKhhQllsfertGkkIqTBhsbi2VhEAzpiWYo397u_zq3YWgIxAmNj"/>
+<!-- Location Pin Overlay -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center animate-pulse absolute -z-10"></div>
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<!-- Address Pill -->
+<div class="absolute bottom-4 left-4 right-4 md:right-auto md:max-w-md bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant rounded-xl p-3 shadow-sm flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" style="font-variation-settings: 'FILL' 0;">my_location</span>
+<div>
+<div class="font-label-md text-label-md text-on-background">Current Location</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm truncate">Carter Road, Bandra West, Mumbai 400050</div>
+</div>
+</div>
+</div>
+<!-- Saved Addresses Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm md:gap-stack-md mt-2">
+<!-- Active Address Card -->
+<div class="relative bg-primary-container/5 border-2 border-primary rounded-xl p-4 cursor-pointer">
+<div class="absolute top-4 right-4 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 0;">home</span>
+<h3 class="font-title-lg text-title-lg text-on-background text-base">Home</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2 mb-3">
+                                    Apt 4B, Sea View Residency, Carter Road, Bandra West, Mumbai 400050
+                                </p>
+<div class="font-label-sm text-label-sm text-on-surface-variant">35 mins delivery</div>
+</div>
+<!-- Inactive Address Card -->
+<div class="relative bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container-low transition-colors rounded-xl p-4 cursor-pointer">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 0;">work</span>
+<h3 class="font-title-lg text-title-lg text-on-background text-base">Office</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-2 mb-3">
+                                    Level 8, Tower C, Maker Maxity, BKC, Mumbai 400051
+                                </p>
+<div class="font-label-sm text-label-sm text-on-surface-variant">45 mins delivery</div>
+</div>
+</div>
+<!-- Add New Button -->
+<button class="w-full py-4 mt-2 border border-dashed border-outline text-primary font-label-md text-label-md rounded-xl hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+                            Add New Address
+                        </button>
+</div>
+</section>
+<!-- STEP 2: Payment Method -->
+<section class="bg-surface-container-lowest rounded-[24px] border border-outline-variant overflow-hidden">
+<div class="p-stack-md md:p-stack-lg border-b border-outline-variant flex items-center gap-4">
+<div class="w-8 h-8 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md">2</div>
+<h2 class="font-headline-sm text-headline-sm text-on-background opacity-50">Payment Method</h2>
+</div>
+<div class="p-stack-md md:p-stack-lg flex flex-col gap-stack-sm">
+<!-- UPI Option -->
+<label class="flex items-center justify-between p-4 border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<input name="payment_method" type="radio" value="upi"/>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">qr_code_scanner</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-base text-on-background">UPI</div>
+<div class="font-body-md text-body-md text-sm text-on-surface-variant">Google Pay, PhonePe, Paytm</div>
+</div>
+</div>
+</div>
+</label>
+<!-- Credit/Debit Card Option (Active State Example) -->
+<div class="border-2 border-primary rounded-xl overflow-hidden bg-primary-container/5 transition-all">
+<label class="flex items-center justify-between p-4 cursor-pointer">
+<div class="flex items-center gap-4">
+<input checked="" name="payment_method" type="radio" value="card"/>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-lowest border border-outline-variant rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">credit_card</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-base text-on-background">Credit / Debit Card</div>
+</div>
+</div>
+</div>
+</label>
+<!-- Card Input Form (Expands when selected) -->
+<div class="p-4 md:p-6 bg-surface-container-lowest border-t border-primary/20 flex flex-col gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg py-3 px-4 pl-12 font-body-md text-body-md text-on-background focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-shadow" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-outline" style="font-variation-settings: 'FILL' 0;">credit_score</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Expiry Date</label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg py-3 px-4 font-body-md text-body-md text-on-background focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-shadow" placeholder="MM/YY" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">CVV</label>
+<div class="relative">
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg py-3 px-4 font-body-md text-body-md text-on-background focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-shadow" maxlength="4" placeholder="123" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 text-outline text-sm cursor-help" style="font-variation-settings: 'FILL' 0;" title="3 or 4 digits on the back of your card">help</span>
+</div>
+</div>
+</div>
+<label class="flex items-center gap-3 mt-2 cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 bg-transparent cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-sm text-on-surface-variant">Save card securely for future purchases</span>
+</label>
+</div>
+</div>
+<!-- Cash on Delivery Option -->
+<label class="flex items-center justify-between p-4 border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-4">
+<input name="payment_method" type="radio" value="cod"/>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-base text-on-background">Cash on Delivery</div>
+<div class="font-body-md text-body-md text-sm text-on-surface-variant">Pay at your doorstep</div>
+</div>
+</div>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary (4 columns) -->
+<aside class="md:col-span-4">
+<div class="bg-surface-container-lowest rounded-[24px] border border-outline-variant sticky top-24 overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="p-stack-md md:p-6 border-b border-outline-variant bg-surface-container-low">
+<h2 class="font-headline-sm text-headline-sm text-on-background">Order Summary</h2>
+<p class="font-body-md text-body-md text-sm text-on-surface-variant mt-1">From <span class="font-label-md text-label-md text-primary">The Bombay Canteen</span></p>
+</div>
+<!-- Order Items -->
+<div class="p-stack-md md:p-6 flex flex-col gap-4 border-b border-outline-variant max-h-[409px] overflow-y-auto hide-scrollbar">
+<!-- Item 1 -->
+<div class="flex justify-between items-start gap-4">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A close up, high resolution top-down photo of a rich, creamy butter chicken dish in a traditional copper bowl, styled elegantly on a dark rustic wooden table. The lighting is warm and directional, casting soft shadows, highlighting the vibrant orange hues and fresh cilantro garnish. The style is editorial food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFUsVw3r4FvW2dEooKXlyeyDfj_5dT9GNBQhx8BScIrSuwMFf4AuR65nk9kVuTqajehCaQfPBqZ2dEZA45Qwhjqm90g9jVSYYT7olg1Q0HOS5sulBJiJzwHZ3V07g8CvL93rMaF8g_Ek1hw8X4LEhEF3BgGGrrnWBfyfp8RnOCNnh8v0e0sGyOy2zvNQE5MFQcRUGnzIMeTzqp44xfXtnVC7yfEROyCULE4kLTUXR0QAQCTZI6HMRqqblid5xO6SeIGU_OOBbiMJ0A"/>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-base text-on-background">Tandoori Butter Chicken</div>
+<div class="font-body-md text-body-md text-sm text-on-surface-variant">Qty: 1</div>
+</div>
+</div>
+<div class="font-label-md text-label-md text-on-background whitespace-nowrap">₹650</div>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-start gap-4">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A close up, high-key editorial photograph of a stack of fresh, glistening garlic naan breads, slightly charred and brushed with melted butter and fresh herbs. Resting on a clean white marble surface with a minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2iTrgeT_ihrIXV5PFh4vK7AiKNBScxZY6h0aCqXHFmuU4MuiHZ450m7F89WcH7ggfCmlnNRSwK6pvxbeOczMIS406q3KDVjxeWtTYugL6vktyG_pJAftITigeAaqxTwfTUb87C5rz7-IfiGvFoflIUkWwjqkjdKxKLy5olrxsHhZKHryCialXixCAQsCobbnr8zRRsxlsShry5Bpag9IsmOIkdv7i9lYwjOAuF3n-z2VM2R805dyMG7DJsHOgongBiJQaqz8ItcNz"/>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-base text-on-background">Garlic Naan</div>
+<div class="font-body-md text-body-md text-sm text-on-surface-variant">Qty: 2</div>
+</div>
+</div>
+<div class="font-label-md text-label-md text-on-background whitespace-nowrap">₹180</div>
+</div>
+<!-- Item 3 -->
+<div class="flex justify-between items-start gap-4">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a refreshing artisanal mocktail in a crystal highball glass filled with ice, garnished with a sprig of fresh mint and a slice of dried orange. Set against a soft, creamy background in a bright, natural light setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD25N7ZXRJynv2t8ONMTSqIQtWGM9D3_qYMJ4hJNHm5Ia4r5w1m7d4J4i7QwIdgXMJcrDKlGXsrpf5uu4sPtSvcpxngFdNDkJ-HIpd-_fGYrOPmXaUc20lM-m843AF8lF0uWTqvzImK609CkSAdzjwoiZfBLdliblKkrBKBF68cGeftqMi920eKxtigC7fcfA6p51DGFq6YMvIvLRlnNoglwxoY9g8S4QIDOulKbGNl2GDXjehkLk9Z_fcC5KSVC1hJq-n10dItCdt"/>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-base text-on-background">Citrus Mint Cooler</div>
+<div class="font-body-md text-body-md text-sm text-on-surface-variant">Qty: 1</div>
+</div>
+</div>
+<div class="font-label-md text-label-md text-on-background whitespace-nowrap">₹220</div>
+</div>
+</div>
+<!-- Billing Details -->
+<div class="p-stack-md md:p-6 flex flex-col gap-3 border-b border-outline-variant border-dashed">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Item Total</span>
+<span>₹1,050</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Delivery Partner Fee</span>
+<span>₹45</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span class="flex items-center gap-1">Taxes &amp; Charges <span class="material-symbols-outlined text-[14px] cursor-help" style="font-variation-settings: 'FILL' 0;">info</span></span>
+<span>₹85</span>
+</div>
+</div>
+<!-- Final Total & Action -->
+<div class="p-stack-md md:p-6 bg-surface-container-lowest">
+<div class="flex justify-between items-end mb-6">
+<span class="font-title-lg text-title-lg text-on-background">To Pay</span>
+<span class="font-headline-sm text-headline-sm text-primary">₹1,180</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-4 px-6 rounded-full transition-colors flex items-center justify-center gap-2">
+                            Place Order
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+<div class="mt-4 flex items-center justify-center gap-2 text-on-surface-variant font-label-sm text-label-sm opacity-70">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">shield</span>
+                            Payments are 100% secure &amp; encrypted
+                        </div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Driver Approvals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "hankenGrotesk"
+                      ],
+                      "label-sm": [
+                              "hankenGrotesk"
+                      ],
+                      "body-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg": [
+                              "newsreader"
+                      ],
+                      "headline-md": [
+                              "newsreader"
+                      ],
+                      "headline-sm": [
+                              "newsreader"
+                      ],
+                      "body-md": [
+                              "hankenGrotesk"
+                      ],
+                      "title-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { background-color: #fff8f4; color: #1e1b18; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      </style>
+</head>
+<body class="font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface-container-low dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 z-40 border-r border-outline-variant/10 flex flex-col h-full p-stack-md pt-stack-xl">
+<!-- Brand/Header -->
+<div class="mb-stack-xl px-stack-sm">
+<h1 class="font-display-lg text-headline-md text-primary mb-1">ZestFlow Admin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Regional Management</p>
+</div>
+<!-- Navigation Links -->
+<ul class="flex-1 flex flex-col gap-unit">
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+</li>
+<li>
+<!-- Active State Logic Applied Here -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-primary font-bold bg-primary-fixed/20 rounded-lg scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="how_to_reg" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-label-md text-label-md">Bulk Import</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Hub Audit</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+</ul>
+<!-- Bottom CTA -->
+<div class="mt-auto pt-stack-md border-t border-outline-variant/10">
+<button class="w-full py-3 px-4 rounded-full bg-surface text-primary border border-primary/20 font-label-md text-label-md hover:bg-primary-fixed/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">description</span>
+                Generate Report
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen pl-margin-desktop pr-margin-desktop py-stack-xl">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-stack-xl pb-stack-md border-b border-outline-variant/20">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background mb-2">Driver Approval Queue</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Review and verify delivery partner credentials.</p>
+</div>
+<!-- Action / Filter Tools -->
+<div class="flex items-center gap-stack-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 rounded-full bg-surface-container border-none focus:ring-1 focus:ring-primary font-label-md text-label-md w-64 placeholder:text-on-surface-variant/50 text-on-surface" placeholder="Search by name or ID" type="text"/>
+</div>
+<button class="p-2 rounded-full border border-outline-variant/30 hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table Container (Editorial Style) -->
+<div class="bg-surface-container-lowest rounded-[24px] border border-outline-variant/10 overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="font-headline-sm text-title-lg text-on-surface px-gutter py-stack-md font-medium w-1/4">Partner Details</th>
+<th class="font-headline-sm text-title-lg text-on-surface px-gutter py-stack-md font-medium w-1/5">Vehicle Info</th>
+<th class="font-headline-sm text-title-lg text-on-surface px-gutter py-stack-md font-medium w-1/5">Documents</th>
+<th class="font-headline-sm text-title-lg text-on-surface px-gutter py-stack-md font-medium w-1/5">Verification Status</th>
+<th class="font-headline-sm text-title-lg text-on-surface px-gutter py-stack-md font-medium text-right pr-margin-desktop">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1: Needs full approval -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-gutter py-stack-md align-top">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-outline-variant/20 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young man, softly lit with natural daylight against a clean, warm cream background. The portrait style is editorial and high-end, focusing on clarity and approachability. He wears a simple, minimalist collared shirt. The overall aesthetic is contemporary heritage, emphasizing crisp details, subtle shadows, and a refined, trustworthy appearance suitable for a premium service platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn8SbB9467v5aexzrLio3VEWt2Ck2ztjR8FLn2Uvsh-iOnW0RBEGoWi4q5S2-7EPJNF9vtJeWIPH5qJKprowv_nIYmHo4y7gW4exNg9EXccnt2VJQytk4KzNfVHdREgnkzVc8HL2a7yWRDHq6pPqnELpeVmjZEkDNuMHFV4qkvuRLbh_Ab-aZd7BB_ONkOBGNye3tuIGQBsuvwn13Jr9ulrPH_5IZZW8viea_EXPv23QOg4-RSeN71ba6WIO3MXfF5qHYC_hDdtqKg"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface mb-1">Arjun Mehta</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">ID: ZD-8492</p>
+<p class="font-body-md text-label-md text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Applied 2h ago
+                                        </p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary-container mt-1">two_wheeler</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Honda Activa 6G</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 px-2 py-0.5 bg-surface-container-high rounded border border-outline-variant/20 inline-block">MH 01 AB 1234</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top">
+<div class="flex gap-2">
+<div class="w-14 h-14 rounded-lg bg-surface-variant border border-outline-variant/20 overflow-hidden relative cursor-pointer hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover opacity-90" data-alt="A macro, high-resolution photograph of a driver's license resting on a textured, light cream surface. The image is taken from a slight angle with shallow depth of field, blurring the background to create an editorial, magazine-like feel. Soft, diffused lighting minimizes harsh reflections on the card's surface. The aesthetic is clean, minimalist, and focuses on the physical object as an artisanal element of the verification process." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQcwR4F3M5iPd2o9OoaVwpWZ5TJzpklGc6Q2o5phw9If3daXogANa_70KCQC-FACF1tlN7-bW92UWVtYAJaUtnVou5Elv3rv6wYNOMXvFzOa1lki6uxc2AeyU4M0iUlnGb8DNUwn6gaVeKof0d87QvgeOZTWAf_-KrzQ9tA5_t2XdHaPvbFZEC6s9_CJfq-8qisRiiKziMlKMvHFROuJzHTp7J4XcGA2JGIzBvilKPXSsnVsQbdFdfAUU9MgIzohinE2VdbSpumuPB"/>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-[20px]">zoom_in</span>
+</div>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-variant border border-outline-variant/20 overflow-hidden relative cursor-pointer hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover opacity-90" data-alt="A detail shot of a vehicle registration document lying flat on a pristine white desk. The lighting is bright and even, characteristic of a high-key, light-mode editorial style. A subtle shadow falls across the edge of the paper, providing a sense of depth and tactile realism. The composition is asymmetrical, leaving generous whitespace around the document, embodying a contemporary, premium administrative aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtRSPNpgdCMWS7wkH2rTtNqrZOyqV68i_RqY26q-VNGCuM2zSzowtM4tt01DS6ckQj5VjcQVR_IazFDHVJHk4fQTB4NLZrkPx3v1Dl6C-TDFY9BNW0c6LDMYhCpt9-0WYVwjh6fXqZE3NiuRhwW_rVxMM6g-Y2ZgLT52v78spmUISHEGCQ-kCml-Lda6d_sZ4R0RkOyQUGFf2w2oRYCOS2CD7LO80GxFKYW7KHFJi8cwdIO6FXqxhuNN_IsPGs-z52L7P5SxJ9qR6g"/>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-[20px]">zoom_in</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top">
+<div class="flex flex-col gap-2 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/30 text-on-secondary-container font-label-sm text-label-sm border border-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Background Clear
+                                    </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/30">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                                        Docs Pending
+                                    </span>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top text-right pr-margin-desktop">
+<div class="flex justify-end gap-2 mt-1">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 text-error hover:bg-error-container/30 transition-colors flex items-center justify-center" title="Reject">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<button class="px-5 h-10 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+                                        Approve
+                                    </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Expiring License Alert -->
+<tr class="hover:bg-surface-container/30 transition-colors group">
+<td class="px-gutter py-stack-md align-top">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-outline-variant/20 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="An elegant portrait of a woman in her 30s, captured with photography-forward editorial minimalism. She is looking directly at the camera with a warm, professional expression. The background is a soft, out-of-focus terracotta tone that complements the warm lighting. High-resolution details highlight the texture of her clothing and the ambient softness of the environment, fitting a boutique brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_NtI2EmpKx4h9cTRDZRuUNy5dF7jHNjhB2w5RgloGIxohE3_RrfTOgyPRUL4vkoQv64nDCWsJrCenb0lLx1LJxRVXlU6CSYFTbfzQ5lkxDAJDHylwvPxtz1iWaUpWNF01hp8TqrVMEeWkJsn08YiYcb4K2obIEYP2SsJYdkna_tiUZo2L0VEjp68HGH14W8u4xqsFGHC8ZS11kWlPTPS2CmmGYE5bMdlz1mE2qsv1LPs0Kv_1KaSyXf5ikou6u5HnyG4ilNbzr9hH"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface mb-1">Priya Sharma</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">ID: ZD-7104</p>
+<p class="font-body-md text-label-md text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Applied 1d ago
+                                        </p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary-container mt-1">local_shipping</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Tata Ace Gold</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 px-2 py-0.5 bg-surface-container-high rounded border border-outline-variant/20 inline-block">DL 04 CD 5678</p>
+</div>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top">
+<div class="flex gap-2">
+<div class="w-14 h-14 rounded-lg bg-surface-variant border border-error/50 overflow-hidden relative cursor-pointer shadow-[0_0_0_1px_rgba(186,26,26,0.3)]">
+<img class="w-full h-full object-cover opacity-90 sepia-[0.2]" data-alt="A close-up, dimly lit macro shot of an identification card edge, focusing on a printed expiration date. The aesthetic is slightly tense but clean, with a prominent red highlight subtly reflecting on the surface. The background is a stark, minimal dark gray, bringing intense focus to the date field. The style is editorial realism, highlighting the necessity for administrative attention." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByXId7_L8gi9mqmWX1ycI1yTdhbtSUXY3-CsOA23jGKZ_Ucvpc_DkG3h4PGEL6oZTaUJbc2UPTgUIDgoAJKs6fD4_sFXzsv1C1qCK5A60bjOVmJjwJ9YH5hNa0ej-7Qp4rhztXGkVP145jOH88j_5KEIZWyIIm68RpDMGq7Qtrr-0jeL5Rsr5ON38jtUvvIcwjAJ5rvgbXCu1kxHPMluyFXMOQIIK-xYAdrFAVVkHcmLWjHwvHwJ2FYVZViKjujxrouaZn99pb9pbg"/>
+<div class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></div>
+</div>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top">
+<div class="flex flex-col gap-2 items-start">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container/50 text-on-error-container font-label-sm text-label-sm border border-error/30">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                        Expiring License (3 days)
+                                    </span>
+</div>
+</td>
+<td class="px-gutter py-stack-md align-top text-right pr-margin-desktop">
+<div class="flex justify-end gap-2 mt-1">
+<button class="px-4 h-10 rounded-full border border-outline-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center">
+                                        Request Update
+                                    </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination / Footer -->
+<div class="px-gutter py-4 border-t border-outline-variant/10 bg-surface flex justify-between items-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Showing 2 of 14 pending approvals</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant disabled:opacity-30"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

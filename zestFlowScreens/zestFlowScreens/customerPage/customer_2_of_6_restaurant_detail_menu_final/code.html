@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Konkan Coast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f4",
+                        "tertiary-container": "#706e69",
+                        "outline-variant": "#e1bfb5",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "secondary-fixed-dim": "#a9d1a8",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fff8f4",
+                        "primary": "#9b3100",
+                        "secondary": "#436746",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#f5f1eb",
+                        "background": "#fff8f4",
+                        "surface-container-high": "#efe7e1",
+                        "on-surface-variant": "#59413a",
+                        "on-background": "#1e1b18",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "tertiary": "#575651",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#c4edc3",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e6e2dc",
+                        "on-primary-fixed": "#390c00",
+                        "inverse-on-surface": "#f7efea",
+                        "primary-container": "#c1440e",
+                        "primary-fixed-dim": "#ffb59c",
+                        "surface-dim": "#e0d9d3",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f4ece7",
+                        "on-primary-fixed-variant": "#822800",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#ffeee9",
+                        "on-surface": "#1e1b18",
+                        "primary-fixed": "#ffdbcf",
+                        "on-tertiary-fixed-variant": "#484743",
+                        "secondary-container": "#c4edc3",
+                        "surface-container-low": "#faf2ed",
+                        "outline": "#8d7168",
+                        "surface-variant": "#e9e1dc",
+                        "on-secondary-container": "#496d4b",
+                        "inverse-primary": "#ffb59c",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-secondary-fixed": "#002108",
+                        "inverse-surface": "#33302c",
+                        "surface-tint": "#aa3600",
+                        "on-secondary-fixed-variant": "#2b4e30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-xl": "64px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["hankenGrotesk"],
+                        "label-sm": ["hankenGrotesk"],
+                        "body-lg": ["hankenGrotesk"],
+                        "display-lg": ["newsreader"],
+                        "headline-md": ["newsreader"],
+                        "headline-sm": ["newsreader"],
+                        "body-md": ["hankenGrotesk"],
+                        "title-lg": ["hankenGrotesk"],
+                        "display-lg-mobile": ["newsreader"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #fff8f4;
+            color: #1e1b18;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Sticky category nav blurring effect */
+        .sticky-nav-container {
+            position: sticky;
+            top: 72px; /* Adjust based on top app bar height if present, or 0 if hidden */
+            z-index: 40;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background-color: rgba(255, 248, 244, 0.85); /* background color with opacity */
+        }
+        /* Hide scrollbar for category nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-24 md:pb-0">
+<!-- Top Navigation (Visible on Desktop only for this flow, as it's a detail page but we need a back action) -->
+<!-- Note: Following "Linear/Transactional" rule, standard nav is suppressed, a bespoke back-nav is used -->
+<nav class="hidden md:flex w-full items-center justify-between px-margin-desktop py-4 max-w-container-max mx-auto absolute top-0 z-50 mix-blend-difference text-white">
+<button class="flex items-center gap-2 hover:opacity-75 transition-opacity" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-label-md text-label-md">Back</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center p-2 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined icon-fill text-white">favorite</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-white">share</span>
+</button>
+</div>
+</nav>
+<!-- Mobile Back Button -->
+<div class="md:hidden fixed top-0 w-full z-50 p-margin-mobile flex justify-between items-center mix-blend-difference text-white">
+<button class="flex items-center justify-center p-2 rounded-full bg-black/20 backdrop-blur-md" onclick="history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex gap-2">
+<button class="flex items-center justify-center p-2 rounded-full bg-black/20 backdrop-blur-md">
+<span class="material-symbols-outlined icon-fill">favorite</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded-full bg-black/20 backdrop-blur-md">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Immersive Header -->
+<header class="relative w-full h-[512px] md:h-[665px] max-h-[800px] overflow-hidden">
+<div class="absolute inset-0 bg-black/30 z-10"></div> <!-- Subtle gradient overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-20"></div>
+<img class="w-full h-full object-cover object-center absolute inset-0 z-0" data-alt="A breathtaking, high-resolution close-up of a traditional Goan fish curry served in a rustic terracotta bowl. Rich, vibrant reddish-orange hues dominate the curry, garnished with fresh cilantro leaves. The bowl sits on a dark, textured wooden table with soft, natural side lighting emphasizing the steam rising from the dish, embodying a Contemporary Heritage culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI0-2Dow5NDDMJ27r9E_QE-p-_z3FCDS7i0ZoHssXA1-hn0tliFxtnCyPXsXjByi5jlQj7Z1xaDEpj4X98s44hYnpA_ikLfaytJZu9TyV-jdfU8DMffy9FbE1roSoPaRfIikyGL6uFGgV0S5cUXOboRiZI1oRhBH5VzadF9OseyXoWAs42FknhMtcntKz3NPOOxW-AEVg-j_MuvlWQd_BjEb6fFme8nDKjueICWWD8Zg0OJmVHdAdu7J0F3GyPnn2lNQeCWp0bzKiC"/>
+<!-- Metadata Container positioned over the image bottom -->
+<div class="absolute bottom-0 w-full z-30 px-margin-mobile md:px-margin-desktop pb-stack-lg max-w-container-max mx-auto left-1/2 -translate-x-1/2">
+<div class="flex flex-col gap-stack-sm md:w-2/3">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-white font-label-sm text-label-sm uppercase tracking-widest border border-white/30">Coastal Indian</span>
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-white font-label-sm text-label-sm uppercase tracking-widest border border-white/30">Premium</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary">Konkan Coast</h1>
+<p class="font-body-lg text-body-lg text-on-primary/90 max-w-xl">Authentic flavors from the western shores, celebrating the rich heritage of Mangalorean and Goan spices.</p>
+<div class="flex items-center gap-6 mt-4 text-on-primary">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined icon-fill text-surface-tint">star</span>
+<span class="font-label-md text-label-md font-bold">4.8</span>
+<span class="font-label-sm text-label-sm opacity-80">(1.2k+ Ratings)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined opacity-80">schedule</span>
+<span class="font-label-md text-label-md">45-55 min</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined opacity-80">location_on</span>
+<span class="font-label-md text-label-md">2.4 km away</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="max-w-container-max mx-auto relative z-30">
+<!-- Sticky Category Navigation -->
+<div class="sticky-nav-container w-full border-b border-outline-variant/30 py-4 px-margin-mobile md:px-margin-desktop">
+<ul class="flex gap-6 overflow-x-auto no-scrollbar items-center">
+<li>
+<button class="font-label-md text-label-md whitespace-nowrap px-4 py-2 bg-on-surface text-on-primary rounded-full transition-colors">Starters</button>
+</li>
+<li>
+<button class="font-label-md text-label-md whitespace-nowrap px-4 py-2 border border-outline-variant/50 text-on-surface-variant rounded-full hover:bg-surface-container transition-colors">Mains</button>
+</li>
+<li>
+<button class="font-label-md text-label-md whitespace-nowrap px-4 py-2 border border-outline-variant/50 text-on-surface-variant rounded-full hover:bg-surface-container transition-colors">Breads &amp; Rice</button>
+</li>
+<li>
+<button class="font-label-md text-label-md whitespace-nowrap px-4 py-2 border border-outline-variant/50 text-on-surface-variant rounded-full hover:bg-surface-container transition-colors">Desserts</button>
+</li>
+<li>
+<button class="font-label-md text-label-md whitespace-nowrap px-4 py-2 border border-outline-variant/50 text-on-surface-variant rounded-full hover:bg-surface-container transition-colors">Beverages</button>
+</li>
+</ul>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-stack-xl flex flex-col gap-stack-xl">
+<!-- Category: Starters -->
+<section id="starters">
+<h2 class="font-headline-md text-headline-md text-on-background mb-stack-md">Starters</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-gutter">
+<!-- Menu Item Card -->
+<article class="flex gap-4 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 group hover:border-outline-variant/50 transition-colors">
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-surface-tint text-sm" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-background">Mangalorean Ghee Roast Paneer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 line-clamp-2">Soft paneer cubes tossed in a fiery, aromatic dry spice blend roasted in pure desi ghee.</p>
+<p class="font-label-md text-label-md font-bold mt-3">₹380</p>
+</div>
+</div>
+<div class="relative w-32 h-32 md:w-40 md:h-40 shrink-0">
+<img class="w-full h-full object-cover rounded-xl" data-alt="A top-down view of Mangalorean Ghee Roast Paneer served on a minimalist white ceramic plate. The paneer is coated in a dark red, richly spiced thick masala, glistening with ghee. Garnished with a sprig of curry leaves. The setting is bright, highlighting the deep colors of the dish against the crisp white background in a Contemporary Heritage style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJo98Sq1A7rbMt_zukkS6p6sEhAM28GKCJeWvM4PESpNChXHCTpogGOZ5zeGEWu4h8j_YDUSulgNNITJe6S3bll1ZKNo46qpWq5ncoCLlFx8-mn8mFKT5yG44_KG6nuSXsNSuFCJspcKhVsRhTL0VmZEFIkRdSRFFfOcqQ2uoSdj2D9QzPuHydkLlT-ltzXoBgdpEPzLA3J3GFzrsVIQLmFLIJ8zLJwhRboP7H5BEUS4R0HObBR1Ogb7LS4WFZqhsqhQYxNznp2jMT"/>
+<button class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-surface-container-lowest border border-outline-variant/50 text-primary font-label-md text-label-md font-bold px-6 py-1.5 rounded-full shadow-sm hover:bg-surface-container transition-colors shadow-[0_4px_12px_rgba(30,27,24,0.05)]">ADD</button>
+</div>
+</article>
+<!-- Menu Item Card -->
+<article class="flex gap-4 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 group hover:border-outline-variant/50 transition-colors">
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[#8C1F28] text-sm" style="font-variation-settings: 'FILL' 1;">set_meal</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-background">Rava Fried Prawns</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 line-clamp-2">Fresh coastal prawns marinated in tangy spices, coated in semolina and pan-fried to a golden crisp.</p>
+<p class="font-label-md text-label-md font-bold mt-3">₹520</p>
+</div>
+</div>
+<div class="relative w-32 h-32 md:w-40 md:h-40 shrink-0">
+<img class="w-full h-full object-cover rounded-xl" data-alt="Close up of crispy golden-brown rava fried prawns arranged artfully on a dark slate board. Slices of lime and fresh red chilies are placed thoughtfully around the prawns. The lighting is editorial, with a shallow depth of field focusing sharply on the texture of the semolina coating, exuding a premium culinary vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARkbLdkQLOlW2qBjuGo5iB4oJYu4azMVGHC6mKPsaadwXvla2aumTyGM8dQ-qrVnDzpSsp4NQCTNh2Xd_mxHcniVAiW1pyAx_sC91VJde5iffX45YO00zn18vuwUodMcPdPSyR04sIlXxMvuX_RMjwpqtrCWWzyB15AfpLNDgZxAjB6O8LEf2LEfY4jNx9inixkYMJFBQPE2j2Ah1GL1PD4hlmAqxkcUIl33LWjLZflgarlQq5KByeMqpc3oWob5EVayhOfA3KOsMl"/>
+<button class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-surface-container-lowest border border-outline-variant/50 text-primary font-label-md text-label-md font-bold px-6 py-1.5 rounded-full shadow-sm hover:bg-surface-container transition-colors shadow-[0_4px_12px_rgba(30,27,24,0.05)]">ADD</button>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<!-- Slide-out Drawer Placeholder (Hidden by default, structure for 'Cart') -->
+<!-- Would be toggled via JS in a real implementation -->
+<aside class="fixed inset-y-0 right-0 w-full md:w-[400px] bg-surface-container-lowest shadow-2xl z-50 translate-x-full transition-transform duration-300 ease-in-out">
+<!-- Drawer content would go here -->
+</aside>
+</body></html>

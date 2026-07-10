@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Regional Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["hankenGrotesk"],
+                      "label-sm": ["hankenGrotesk"],
+                      "body-lg": ["hankenGrotesk"],
+                      "display-lg": ["newsreader"],
+                      "headline-md": ["newsreader"],
+                      "headline-sm": ["newsreader"],
+                      "body-md": ["hankenGrotesk"],
+                      "title-lg": ["hankenGrotesk"],
+                      "display-lg-mobile": ["newsreader"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                      "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for minimal look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e1bfb5; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Shared Component JSON Blueprint) -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant/10 flex-col p-stack-md pt-stack-xl">
+<!-- Brand / Header -->
+<div class="mb-stack-xl px-stack-sm">
+<h1 class="font-display-lg text-headline-md text-primary">ZestFlow Admin</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-unit">Regional Management</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 space-y-unit">
+<!-- Active Tab: Overview -->
+<a class="flex items-center gap-stack-md px-4 py-3 text-primary font-bold bg-primary-fixed/20 rounded-lg scale-98 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">how_to_reg</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-label-md text-label-md">Bulk Import</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Hub Audit</span>
+</a>
+<a class="flex items-center gap-stack-md px-4 py-3 text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="mt-auto pt-stack-lg">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full hover:bg-surface-tint transition-colors duration-200 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Generate Report
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-64 w-full">
+<!-- TopNavBar (Shared Component JSON Blueprint) -->
+<header class="w-full sticky top-0 z-50 bg-surface flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 border-b border-outline-variant/10">
+<!-- Left: Search / Mobile Brand -->
+<div class="flex items-center gap-4">
+<span class="md:hidden font-display-lg-mobile text-display-lg-mobile text-primary">ZestFlow</span>
+<div class="hidden md:flex items-center bg-surface-container-high rounded-full px-4 py-2 hover:bg-surface-variant transition-colors w-64 border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full placeholder:text-on-surface-variant/70 text-on-surface py-0" placeholder="Search orders, regions..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-stack-md">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors duration-200 cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-highest border border-outline-variant/30 overflow-hidden ml-2 cursor-pointer">
+<img alt="Admin Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate administrative professional, wearing subtle, high-end business casual attire. The background is a clean, bright, light-mode architectural office setting with soft, diffused daylight. Warm tones, sharp focus, capturing a reliable and approachable mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ-pI4caLvZMBo3VCBgutamUNoW_lGFPne5M10xVuuRiug9yWipGTq3IVoDri0hebMWw-XUJbtQ-59ovo1DoRFEhAGqnXAbJ-EDIpxRSlwP5EFZ8EK_FjzQraQOd4jmJCAQXahmlHzQlQdqO18p2luOzJquzILXhOgkuubX8HFAC9eLDFwzhaiWBwRpCqRwSDuARDPl14SMv-NnmHXQ4GrCfeMtOGpnPBJtFZFDywT-Kll5ql71S89TYjFyUZdseIv6G1veN4dXzqR"/>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-background overflow-y-auto">
+<div class="max-w-container-max mx-auto">
+<!-- Page Title -->
+<div class="mb-stack-xl">
+<h2 class="font-headline-md text-headline-md text-on-background mb-unit">Regional Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time logistical pulse for Northern Hub.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- KPI Card 1: Total Orders -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 flex flex-col justify-between hover:border-outline-variant/50 transition-colors shadow-[0_20px_40px_-15px_rgba(30,27,24,0.04)]">
+<div class="flex justify-between items-start mb-stack-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Orders</span>
+<span class="material-symbols-outlined text-primary bg-primary-fixed/30 p-2 rounded-full">receipt_long</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-background">12,482</div>
+<div class="flex items-center gap-1 mt-2 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+14.2% from last week</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 2: Active Drivers -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 flex flex-col justify-between hover:border-outline-variant/50 transition-colors shadow-[0_20px_40px_-15px_rgba(30,27,24,0.04)]">
+<div class="flex justify-between items-start mb-stack-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Drivers</span>
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed/50 p-2 rounded-full">local_shipping</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-background">843</div>
+<div class="flex items-center gap-1 mt-2 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>92% current utilization</span>
+</div>
+</div>
+</div>
+<!-- KPI Card 3: Pending Approvals -->
+<div class="md:col-span-4 bg-surface-container-highest rounded-xl p-stack-lg border border-outline-variant/30 flex flex-col justify-between hover:border-outline-variant/60 transition-colors">
+<div class="flex justify-between items-start mb-stack-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pending Approvals</span>
+<span class="material-symbols-outlined text-error bg-error-container p-2 rounded-full">pending_actions</span>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-on-background">27</div>
+<div class="flex items-center gap-1 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Requires attention today</span>
+</div>
+</div>
+</div>
+<!-- Heatmap Section -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-[0_20px_40px_-15px_rgba(30,27,24,0.04)] flex flex-col h-[500px]">
+<div class="p-stack-md border-b border-outline-variant/10 flex justify-between items-center bg-surface-bright">
+<h3 class="font-title-lg text-title-lg text-on-background">Logistical Density Heatmap</h3>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                                View Full Map <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="flex-1 relative w-full h-full bg-surface-variant">
+<!-- High-end map visualization -->
+<div class="bg-cover bg-center w-full h-full absolute inset-0" data-alt="A highly stylized, minimalist digital map of a sprawling metropolitan region, presented in a light-mode editorial aesthetic. The map uses subtle cream and pure white base tones for the terrain, with varying intensities of deep terracotta and vibrant saffron acting as a heat-map overlay to indicate geographical logistical density. The visual style is sleek, contemporary, and devoid of clutter, resembling high-end data journalism infographics. The mood is precise and data-driven." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALltAyWZrBtfS9E7k5FHa0HwEzDQn3oI7w5P3XmfwC_KipTh3-9KTwuWEbHE-UI7cWgAsSStUJGxI7JszvoNwsQw5GhipHYKOBmCAFK9FR5hrQu6eHCl6-f1tIjk0wHq5xbO6TdDop_L3CpVpsTzrwcumblAa7-b7uIHmzqDuLg_gfT8hWBqIr917Fq7b-HbF5vx5f-pVfGyKlaxkxAo2t_BdTPQoUsUd5zZixVaDYBJQK6LgZojxCmvL5My0nUDAtUU3b39NFA6ts')"></div>
+<!-- Location Pill Overlay -->
+<div class="absolute bottom-6 left-6 bg-surface/90 backdrop-blur-sm border border-outline-variant/30 px-4 py-2 rounded-full flex items-center gap-3 shadow-lg">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-50"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Live Monitoring: Northern Hub</span>
+</div>
+</div>
+</div>
+<!-- Merchant Activity List -->
+<div class="md:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-[0_20px_40px_-15px_rgba(30,27,24,0.04)] flex flex-col h-[500px]">
+<div class="p-stack-md border-b border-outline-variant/10 bg-surface-bright">
+<h3 class="font-title-lg text-title-lg text-on-background">Merchant Activity</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Recent partner status changes.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low sticky top-0 z-10">
+<tr>
+<th class="font-headline-sm text-[16px] text-on-surface-variant py-3 px-4 font-medium border-b border-outline-variant/10">Partner</th>
+<th class="font-headline-sm text-[16px] text-on-surface-variant py-3 px-4 font-medium border-b border-outline-variant/10 text-right">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A sophisticated, high-resolution portrait photograph of an artisanal culinary dish, beautifully plated on rustic ceramicware against a clean, light-colored background. Soft, natural lighting highlights the textures of the fresh ingredients, embodying a modern, premium food editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ZA89GLdoF_X8y1J42evQ7gL6-Oo_DGgZdhmdaKchwDsl2iCS6foQYGGoWsxJ5O8xxenJPSOathfcDYETSYySwLyKCBpTbYw6g5vFiViTFiNSYLU8nAmFFw9vb9PVJgZiFi2kb3IICp0WXi43QljTQxVIFLVVlveS7Px160zu_el84eNzbjVnbRBDJQK-W41qA57-l3mLXOfQgV4KvfsAHtcW7weZJEiQmLXPi9NlevJU9VDI4c-2ITZiGHFFRXscFCiFC2fiPhvk"/>
+</div>
+<div>
+<div class="font-title-lg text-[16px] text-on-background leading-tight">Bistro Atrium</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">ID: #4092</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant border border-secondary-fixed-dim/50">Online</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden shrink-0 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div>
+<div class="font-title-lg text-[16px] text-on-background leading-tight">Spice Route Hub</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">ID: #4088</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container text-on-error-container border border-outline-variant/50">Paused</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-end editorial shot of fresh, artisanal pastries displayed on a minimalist wooden counter. Warm light, crisp details, soft cream and golden tones dominant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjx7U4VL8BivuE0j15z8JUZFOwC3FYsmp1F-1IMSizK_Ql03dSkDg90JoaMg6AJEdLhDEY7KyoJhs0lOZ_Z1B84oQirBJUB-qWSlEJ_ddI4kmnNEyECsnaYLN0cpnSE1CqH1vPfAfIu7A4TZGuXTzA7nu5b54unYtaO_NTzzzW1s2pDFsCB2awaQl5Gz0S9ywh1lBPHuAwDr-MyqqKqGC8Qqa_3Q03a3gYnIN2c14Bw9MQfJqo8PCUYWjn6_AcEvEU6S5GesQumU38"/>
+</div>
+<div>
+<div class="font-title-lg text-[16px] text-on-background leading-tight">Golden Crust Bakery</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">ID: #4011</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-variant text-on-surface-variant border border-outline-variant/50">Onboarding</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden shrink-0 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">coffee</span>
+</div>
+<div>
+<div class="font-title-lg text-[16px] text-on-background leading-tight">Origin Roasters</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">ID: #3990</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed-variant border border-secondary-fixed-dim/50">Online</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom spacing for breathing room -->
+<div class="h-stack-xl"></div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Restaurant Profile Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "hankenGrotesk"
+                      ],
+                      "label-sm": [
+                              "hankenGrotesk"
+                      ],
+                      "body-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg": [
+                              "newsreader"
+                      ],
+                      "headline-md": [
+                              "newsreader"
+                      ],
+                      "headline-sm": [
+                              "newsreader"
+                      ],
+                      "body-md": [
+                              "hankenGrotesk"
+                      ],
+                      "title-lg": [
+                              "hankenGrotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #9b3100;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #9b3100;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNav (Desktop) -->
+<aside class="hidden lg:flex flex-col h-screen sticky top-0 py-stack-lg bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant/20 w-64 shrink-0">
+<div class="px-gutter mb-stack-lg">
+<h1 class="font-headline-md text-headline-md text-primary">ZestFlow</h1>
+</div>
+<div class="px-gutter mb-stack-lg flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="A close up, high resolution portrait of a professional chef wearing a clean white apron, standing in a brightly lit modern kitchen. The lighting is soft and flattering, highlighting the chef's welcoming expression. The background features slightly blurred stainless steel appliances and warm terracotta accents, creating a contemporary culinary atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-7crluYrE-t2vfnsBoq_0Y-Hb-xG_GEzBSZMBngYwc9UZGf1hQZdZfOIZ5FvSMNd5MKROTpUy4MklFbQ7XQkKRWP1zQBpIIx1jex8w90PMDTrBA7KMurBayxT3naNxhS9UTQj43wCV4lS30YFeX0GWda5zahXsDge3AGY873gufOKSmMcIr83ttX_hxq93VEM-FmDpE2YDZQR5MGpwQT3Pg5ZLR3EI36fcXdWVs-32AyIasdUOPe33L9X1DODge7ONFEtwuypfsOs"/>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-background">ZestFlow Merchant</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Premium Kitchen Partner</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-0 pr-gutter">
+<a class="flex items-center gap-3 px-gutter py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform font-label-md text-label-md rounded-r-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-gutter py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform font-label-md text-label-md rounded-r-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">restaurant_menu</span>
+                Menu Management
+            </a>
+<a class="flex items-center gap-3 px-gutter py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform font-label-md text-label-md rounded-r-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">list_alt</span>
+                Order Queue
+            </a>
+<a class="flex items-center gap-3 px-gutter py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform font-label-md text-label-md rounded-r-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-gutter py-3 text-primary bg-primary-fixed font-bold rounded-r-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+                Profile Settings
+            </a>
+</nav>
+<div class="px-gutter mt-auto">
+<button class="w-full py-3 px-4 bg-surface-variant text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2">
+                View Live Store
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</aside>
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-stack-md bg-background/80 backdrop-blur-md">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">ZestFlow</h1>
+<div class="flex items-center gap-4 text-primary">
+<button><span class="material-symbols-outlined">location_on</span></button>
+<button><span class="material-symbols-outlined">shopping_bag</span></button>
+<button><span class="material-symbols-outlined text-primary font-bold border-b-2 border-primary pb-1">account_circle</span></button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-xl md:py-stack-xl mt-16 md:mt-0 mb-20 md:mb-0">
+<div class="mb-stack-lg">
+<h2 class="font-display-lg text-display-lg md:text-display-lg text-on-background mb-2">Public Presence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage how your restaurant appears to guests on ZestFlow.</p>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left Column: Media & Basics -->
+<div class="xl:col-span-8 flex flex-col gap-stack-lg">
+<!-- Cover Photo Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-gutter border border-outline-variant/20 relative overflow-hidden">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-4">Hero Imagery</h3>
+<div class="relative w-full h-64 md:h-80 rounded-xl overflow-hidden group cursor-pointer border-2 border-dashed border-outline-variant hover:border-primary transition-colors bg-surface-container flex items-center justify-center">
+<img class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A beautifully plated artisanal dish featuring vibrant fresh vegetables, drizzled with olive oil and garnished with edible flowers. The setting is a rustic wooden table with soft, natural morning sunlight streaming from the left, creating a warm and inviting fine-dining atmosphere. High resolution, editorial food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsmhRKIJ9TIdDTw8-z6-iqm46mKddAyiISxqteTobyh_xXcEIIUtdkBW_-F-fcb5bmrxFp9qLpOAhOHZP3DX5OawZ553Rrq0G2-QatLwqlj6C_wruwzjcYowpmve1IYKoffkFKFVOFeguhpEH758fWQ-mgWSqgnyR34QSkl4BaUWmZUY3S7GtPvwgTu3dIKINHef6SMtrekWjgBK3BssdfBeonbpZN7DounC2Df9PP6oIHYNw_i2gtY-yfbyP9odXAC0BEvJCqbSzJ"/>
+<div class="absolute inset-0 bg-inverse-surface/30 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-on-primary text-4xl mb-2">add_a_photo</span>
+<span class="font-label-md text-label-md text-on-primary bg-inverse-surface/50 px-4 py-2 rounded-full">Update Cover Photo</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-3">Recommended size: 1920x1080px. High-resolution food photography preferred.</p>
+</section>
+<!-- Basic Details -->
+<section class="bg-surface-container-lowest rounded-2xl p-gutter border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-6">Restaurant Details</h3>
+<div class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Display Name</label>
+<input class="w-full bg-surface-container-low border-b-2 border-outline focus:border-primary border-t-0 border-l-0 border-r-0 px-4 py-3 font-body-lg text-body-lg text-on-background focus:ring-0 transition-colors" type="text" value="The Heritage Kitchen"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Culinary Concept (Bio)</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-4 font-body-md text-body-md text-on-background focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none" rows="4">Modern interpretations of classic regional recipes, crafted with locally sourced, seasonal ingredients. An artisanal approach to comforting flavors.</textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Price Tier</label>
+<select class="w-full bg-surface-container-low border-b-2 border-outline focus:border-primary border-t-0 border-l-0 border-r-0 px-4 py-3 font-body-md text-body-md text-on-background focus:ring-0 transition-colors">
+<option>Moderate ($$)</option>
+<option selected="">Premium ($$$)</option>
+<option>Luxury ($$$$)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Primary Category</label>
+<select class="w-full bg-surface-container-low border-b-2 border-outline focus:border-primary border-t-0 border-l-0 border-r-0 px-4 py-3 font-body-md text-body-md text-on-background focus:ring-0 transition-colors">
+<option>Contemporary Indian</option>
+<option>Mediterranean Fusion</option>
+<option selected="">Farm-to-Table</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Hours & Location -->
+<div class="xl:col-span-4 flex flex-col gap-stack-lg">
+<!-- Operating Hours -->
+<section class="bg-surface-container-lowest rounded-2xl p-gutter border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-6">Operating Hours</h3>
+<div class="space-y-4">
+<!-- Monday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant z-10 transition-transform duration-200 ease-in-out" id="toggle-mon" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer" for="toggle-mon"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Mon</span>
+</div>
+<div class="flex-1 text-right font-body-md text-body-md text-tertiary-fixed-dim">Closed</div>
+</div>
+<!-- Tuesday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle-tue" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer" for="toggle-tue"></label>
+</div>
+<span class="font-label-md text-label-md text-on-background">Tue</span>
+</div>
+<div class="flex-1 flex gap-2 items-center justify-end">
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="17:00"/>
+<span>-</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="22:30"/>
+</div>
+</div>
+<!-- Wednesday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle-wed" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer" for="toggle-wed"></label>
+</div>
+<span class="font-label-md text-label-md text-on-background">Wed</span>
+</div>
+<div class="flex-1 flex gap-2 items-center justify-end">
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="17:00"/>
+<span>-</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="22:30"/>
+</div>
+</div>
+<!-- Thursday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle-thu" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer" for="toggle-thu"></label>
+</div>
+<span class="font-label-md text-label-md text-on-background">Thu</span>
+</div>
+<div class="flex-1 flex gap-2 items-center justify-end">
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="17:00"/>
+<span>-</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="22:30"/>
+</div>
+</div>
+<!-- Friday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle-fri" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer" for="toggle-fri"></label>
+</div>
+<span class="font-label-md text-label-md text-on-background font-semibold">Fri</span>
+</div>
+<div class="flex-1 flex gap-2 items-center justify-end">
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="16:00"/>
+<span>-</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="23:30"/>
+</div>
+</div>
+<!-- Saturday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle-sat" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer" for="toggle-sat"></label>
+</div>
+<span class="font-label-md text-label-md text-on-background font-semibold">Sat</span>
+</div>
+<div class="flex-1 flex gap-2 items-center justify-end">
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="12:00"/>
+<span>-</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="23:30"/>
+</div>
+</div>
+<!-- Sunday -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 w-32">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle-sun" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full cursor-pointer" for="toggle-sun"></label>
+</div>
+<span class="font-label-md text-label-md text-on-background">Sun</span>
+</div>
+<div class="flex-1 flex gap-2 items-center justify-end">
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="12:00"/>
+<span>-</span>
+<input class="bg-surface-container-low border border-outline-variant rounded px-2 py-1 font-body-md text-body-md text-on-background" type="time" value="21:00"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Location Map -->
+<section class="bg-surface-container-lowest rounded-2xl p-gutter border border-outline-variant/20 relative">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-4">Location Verification</h3>
+<div class="relative w-full h-48 rounded-xl overflow-hidden mb-4 border border-outline-variant/30">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-70" data-alt="A clean, minimalist digital map view of a city grid. The map uses a light mode aesthetic with soft cream roads and subtle pale green parks. A distinct terracotta colored pin marker stands out prominently in the center, indicating a verified location. The overall style is contemporary and uncluttered." data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDXwWnD_Dh4-J4vHZW_zPrr-6_DrKWq1kz6cypH8mSDXKPY71rZnbGicBpcll6pSOSLoenTXTRxYhT1k5LDqf4hzvGyOocH3Z4Yh-OCLBtehEcAXihTyoDcewIjSCKQQx9sN7hwWqsngD58UW0AwEeX4qfmUv2obSp2JiGpsF6zhxofMqPMwJ8LFT2l74y-MH1Cy6rXe5u97QjyoA_L74m1t3IXn9lspXTg-_aW1uttvcPlWoscbJMcuO5trtlBpek_40Cr6sjGIRs"/>
+<!-- Map Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
+<!-- Location Pill -->
+<div class="absolute top-4 right-4 bg-surface rounded-full px-3 py-1.5 shadow-sm border border-outline-variant/20 flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-50"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-background">GPS Verified</span>
+</div>
+</div>
+<textarea class="w-full bg-surface-container-low border-b-2 border-outline focus:border-primary border-t-0 border-l-0 border-r-0 px-4 py-2 font-body-md text-body-md text-on-background focus:ring-0 transition-colors resize-none mb-2" rows="2">124 Artisanal Avenue, Culinary District, Metropolis 10001</textarea>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">my_location</span>
+                        Update Coordinates
+                    </button>
+</section>
+<!-- Save Actions (Sticky Bottom on Mobile) -->
+<div class="mt-auto pt-stack-md flex justify-end gap-4 sticky bottom-20 md:static bg-background/90 md:bg-transparent backdrop-blur-sm p-4 md:p-0 border-t md:border-t-0 border-outline-variant/20 z-10">
+<button class="px-6 py-3 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-variant transition-colors">Discard Changes</button>
+<button class="px-8 py-3 rounded-full font-label-md text-label-md bg-primary text-on-primary hover:bg-primary-container shadow-[0_20px_40px_rgba(155,49,0,0.06)] transition-all transform hover:-translate-y-0.5">Save Profile</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-surface/95 backdrop-blur-lg border-t border-outline-variant/10 shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-1">Bag</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

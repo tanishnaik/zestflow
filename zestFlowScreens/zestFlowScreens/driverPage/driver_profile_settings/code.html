@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Profile Settings | ZestFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#2b4e30",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#706e69",
+                      "surface-container": "#f4ece7",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e9e1dc",
+                      "surface-container-high": "#efe7e1",
+                      "inverse-on-surface": "#f7efea",
+                      "surface-container-low": "#faf2ed",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#575651",
+                      "secondary": "#436746",
+                      "on-surface-variant": "#59413a",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#aa3600",
+                      "on-primary-container": "#ffeee9",
+                      "surface-dim": "#e0d9d3",
+                      "surface-bright": "#fff8f4",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "on-primary-fixed-variant": "#822800",
+                      "surface": "#fff8f4",
+                      "secondary-fixed": "#c4edc3",
+                      "on-primary-fixed": "#390c00",
+                      "primary-container": "#c1440e",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#e6e2dc",
+                      "primary": "#9b3100",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#496d4b",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#33302c",
+                      "secondary-container": "#c4edc3",
+                      "on-tertiary-container": "#f5f1eb",
+                      "outline-variant": "#e1bfb5",
+                      "primary-fixed": "#ffdbcf",
+                      "on-surface": "#1e1b18",
+                      "inverse-primary": "#ffb59c",
+                      "on-secondary-fixed": "#002108",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "outline": "#8d7168",
+                      "on-background": "#1e1b18",
+                      "primary-fixed-dim": "#ffb59c",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#fff8f4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "container-max": "1280px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "stack-xl": "64px",
+                      "unit": "4px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["newsreader"],
+                      "body-md": ["hankenGrotesk"],
+                      "label-md": ["hankenGrotesk"],
+                      "title-lg": ["hankenGrotesk"],
+                      "body-lg": ["hankenGrotesk"],
+                      "headline-md": ["newsreader"],
+                      "display-lg-mobile": ["newsreader"],
+                      "label-sm": ["hankenGrotesk"],
+                      "display-lg": ["newsreader"]
+              },
+              "fontSize": {
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .bento-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen">
+<!-- TopNavBar (Shared Component Shell) -->
+<header class="bg-surface sticky top-0 z-50 flex justify-between items-center px-margin-desktop py-4 w-full border-b border-outline-variant/10">
+<div class="flex items-center gap-stack-md">
+<h1 class="font-display-lg text-headline-md text-primary">ZestFlow</h1>
+<div class="hidden md:flex gap-6 items-center ml-stack-xl">
+<a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 cursor-pointer" href="#">Overview</a>
+<a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 cursor-pointer" href="#">Logistics</a>
+<a class="text-primary font-bold border-b-2 border-primary cursor-pointer" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-32 md:w-64" placeholder="Search..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="A sophisticated professional headshot of a person in a modern editorial style. The lighting is soft and cinematic, with warm amber undertones that reflect a premium Indian hospitality brand. The subject exudes confidence and approachability, positioned against a minimalist background of cream and deep terracotta tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz3spDUB1mtclSNBeN-hoTBhpZKRjtoYQLs8NJWrgsPFxIDvzNnLAndPE2NMAif-9XXL7PK4vVwuG3MRVE9549ithnz2D73sEF_V6JXJmHKbpDXRWnOBgbHf_ofOMULCdJBThYJbsS0DIvIdI09wQZVJMKCvx-94lYa_cjuUNwn3TOL5nDvve8cOS1AZA-QoahlvduH39LYqEoIiXFkCX0XcbhGqz2Mi2Q7CM6RnXc0lc8JJOVYcLE7mo1_PA4CYbrENzUrqAGgdy7"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar (Shared Component Shell) -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-80px)] w-64 fixed left-0 top-20 z-40 bg-surface-container-low border-r border-outline-variant/10 p-stack-md pt-stack-xl">
+<div class="flex flex-col gap-2 mb-stack-xl">
+<div class="flex items-center gap-3 p-3 mb-4">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A modern, high-fashion portrait of a logistics professional. The image uses high-contrast editorial lighting with a warm, artisanal color palette of terracotta and cream. The background is a blurred high-end minimalist lobby, conveying a sense of luxury and curated service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKPOZ6YhO3fJxxQKGTKaE-O-cXFKYIP4YVKoe4SmI8vpaKDkb_C3oOPsuAGdNQBgsJHXk72OiTbmB86Orm-whO3S0U_zX39e8y4W0l4VzaTZjKH_HgxC_RmBYXZSJ093gvUanyxBAQAAbn6eZFju7m6uU4vIX1JVbkv_NT20EU02HLEH0xpFc7lqaQK58V3_XuSAIosAtPKO5iYwsGmhlcZhFW6N6qgq2EEEDleVFaC6PvCtUos-pK8nO9zzDfi5hf7zMI1f-kzp-W"/>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm leading-tight">Admin User</p>
+<p class="text-label-sm text-on-surface-variant opacity-70 uppercase tracking-wider">Logistics Lead</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-medium rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-medium rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="how_to_reg">how_to_reg</span>
+<span>Approvals</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-medium rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span>Bulk Import</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant font-medium rounded-lg hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Hub Audit</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-primary font-bold bg-primary-fixed/20 rounded-lg scale-98 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span>Profile Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-full font-label-md hover:brightness-110 transition-all">
+                    Generate Report
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 px-margin-mobile md:px-margin-desktop py-stack-lg min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Hero Header Section -->
+<header class="mb-stack-xl">
+<p class="text-primary font-label-sm uppercase tracking-[0.2em] mb-2">Account Management</p>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Personal Settings</h2>
+<p class="text-on-surface-variant max-w-2xl font-body-lg">Curate your ZestFlow identity. Manage your professional details, delivery preferences, and account security within our high-end logistics ecosystem.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Profile Identity Card -->
+<section class="md:col-span-8 bg-surface-container-lowest rounded-[24px] p-8 border border-outline-variant/10 bento-card relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-primary translate-x-10 -translate-y-10" data-icon="person">person</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm mb-6">Personal Details</h3>
+<div class="flex flex-col md:flex-row gap-stack-lg items-start">
+<div class="relative group">
+<div class="w-32 h-32 rounded-[24px] overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A sharp, editorial-style profile photo for a logistics expert. The image features a clean, high-contrast composition with professional soft lighting. The color palette emphasizes warm terracotta and sophisticated cream, matching a luxury Indian food brand aesthetic. The focus is sharp on the face with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_mwMUZzr1J3T3heWTVMYdJoLhHnilrQMxIAKWtdLn0gDpxCrc5rxPlqBL95YU9_6wCYFFnzO2mUmAXC-70Nl-v373UIoI-2xYKpeXGZpJ4L314VAsD9u2pB7angtIoi70_G6tD1eaGi7Fhq8GtLJDVHs_uQW6Kp11mleyITjnA7KDqaWiiIU6p6cjrX2j7jtsB1agIz6Wf6Np9RRV17nnt3LE-ew-eMwzwinzVkr2ohIO12IM7pP5F6OASYMeHp_dttoKKP_NUNt4"/>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-primary text-white p-2 rounded-xl shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-stack-md w-full">
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface-variant opacity-60 ml-1">Full Name</label>
+<input class="w-full bg-surface border-outline-variant/30 rounded-xl px-4 py-3 text-body-md focus:ring-primary focus:border-primary" type="text" value="Arjun Malhotra"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface-variant opacity-60 ml-1">Employee ID</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-md text-on-surface-variant/50 cursor-not-allowed" disabled="" type="text" value="ZF-8829-DLH"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface-variant opacity-60 ml-1">Email Address</label>
+<input class="w-full bg-surface border-outline-variant/30 rounded-xl px-4 py-3 text-body-md focus:ring-primary focus:border-primary" type="email" value="a.malhotra@zestflow.com"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface-variant opacity-60 ml-1">Primary Phone</label>
+<input class="w-full bg-surface border-outline-variant/30 rounded-xl px-4 py-3 text-body-md focus:ring-primary focus:border-primary" type="tel" value="+91 98765 43210"/>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10 flex justify-end">
+<button class="px-8 py-3 bg-primary text-on-primary rounded-full font-label-md hover:brightness-110 transition-all">Save Changes</button>
+</div>
+</div>
+</section>
+<!-- Security Card -->
+<section class="md:col-span-4 bg-surface-container-high rounded-[24px] p-8 border border-outline-variant/10 bento-card">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<h3 class="font-headline-sm text-headline-sm">Security</h3>
+</div>
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-surface rounded-2xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-highest transition-colors">
+<div>
+<p class="font-title-lg text-title-lg">Password</p>
+<p class="text-label-sm text-on-surface-variant">Last updated 3 months ago</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 bg-surface rounded-2xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-highest transition-colors">
+<div>
+<p class="font-title-lg text-title-lg">Two-Factor Auth</p>
+<p class="text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+                                        Enabled (SMS)
+                                    </p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="p-4 bg-surface rounded-2xl flex justify-between items-center group cursor-pointer hover:bg-surface-container-highest transition-colors">
+<div>
+<p class="font-title-lg text-title-lg">Active Sessions</p>
+<p class="text-label-sm text-on-surface-variant">3 devices currently active</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Notification Preferences -->
+<section class="md:col-span-12 bg-white rounded-[24px] p-8 border border-outline-variant/10 bento-card">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Notification Ecosystem</h3>
+<p class="text-on-surface-variant">Control how and when you receive updates from the hub.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline-variant rounded-full text-label-md hover:bg-surface-container-low transition-colors">Reset Defaults</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Email Notifications -->
+<div class="p-6 bg-surface-container-low rounded-[20px]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+<h4 class="font-title-lg text-title-lg">Email Updates</h4>
+</div>
+<div class="space-y-4">
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-md group-hover:text-primary transition-colors">Weekly Digest</span>
+<input checked="" class="w-10 h-5 rounded-full bg-outline-variant appearance-none checked:bg-primary relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-md group-hover:text-primary transition-colors">Performance Stats</span>
+<input checked="" class="w-10 h-5 rounded-full bg-outline-variant appearance-none checked:bg-primary relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- SMS Notifications -->
+<div class="p-6 bg-surface-container-low rounded-[20px]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+<h4 class="font-title-lg text-title-lg">SMS Alerts</h4>
+</div>
+<div class="space-y-4">
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-md group-hover:text-primary transition-colors">Urgent Shifts</span>
+<input checked="" class="w-10 h-5 rounded-full bg-outline-variant appearance-none checked:bg-primary relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-md group-hover:text-primary transition-colors">Route Changes</span>
+<input class="w-10 h-5 rounded-full bg-outline-variant appearance-none checked:bg-primary relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Push Notifications -->
+<div class="p-6 bg-surface-container-low rounded-[20px]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="app_registration">app_registration</span>
+<h4 class="font-title-lg text-title-lg">App Push</h4>
+</div>
+<div class="space-y-4">
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-md group-hover:text-primary transition-colors">Real-time Chat</span>
+<input checked="" class="w-10 h-5 rounded-full bg-outline-variant appearance-none checked:bg-primary relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer group">
+<span class="text-body-md group-hover:text-primary transition-colors">Hub Proximity</span>
+<input checked="" class="w-10 h-5 rounded-full bg-outline-variant appearance-none checked:bg-primary relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Account Archiving (Danger Zone) -->
+<section class="md:col-span-12 bg-error-container/20 rounded-[24px] p-8 border border-error/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-error/10 rounded-xl text-error">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-error-container">Deactivate Account</h3>
+<p class="text-on-error-container/70 max-w-xl">Request temporary deactivation of your driver profile. This will pause all current assignments and hub access until reactivated by management.</p>
+</div>
+</div>
+<button class="px-8 py-3 border border-error text-error rounded-full font-label-md hover:bg-error hover:text-white transition-all whitespace-nowrap">
+                            Begin Deactivation
+                        </button>
+</section>
+</div>
+<!-- Spacer -->
+<div class="h-stack-xl"></div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-high flex justify-around items-center py-4 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="text-[10px] font-bold">Routes</span>
+</a>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="text-[10px] font-bold">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the profile inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Toggle simulation for checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parent = this.closest('.group');
+                if(this.checked) {
+                    parent.classList.add('opacity-100');
+                } else {
+                    parent.classList.add('opacity-80');
+                }
+            });
+        });
+    </script>
+</body></html>

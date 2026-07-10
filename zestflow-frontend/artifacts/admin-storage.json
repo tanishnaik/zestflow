@@ -1,0 +1,18 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:5173",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDc5MjE4NjI1OTliNWI0MmJhYzZkOCIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiY29kZXhfYWRtaW5fMTc4MzA3NTM1MTM4OUB0ZXN0LmNvbSIsImlhdCI6MTc4MzA3NTUxOCwiZXhwIjoxNzgzNjgwMzE4fQ.Y5mrgPCrX7A0o8IJI2jLI12vulNMeUfIY6r3I5WS-9s"
+        },
+        {
+          "name": "user",
+          "value": "{\"_id\":\"6a47921862599b5b42bac6d8\",\"name\":\"Codex Admin\",\"email\":\"codex_admin_1783075351389@test.com\",\"phone\":\"9075351389\",\"role\":\"admin\",\"assignedRegionId\":null,\"permissions\":[],\"createdAt\":\"2026-07-03T10:42:32.554Z\",\"updatedAt\":\"2026-07-03T10:42:32.554Z\",\"__v\":0}"
+        }
+      ]
+    }
+  ]
+}

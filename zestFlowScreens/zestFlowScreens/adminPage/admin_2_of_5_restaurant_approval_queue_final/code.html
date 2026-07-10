@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Approvals</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Hanken Grotesk & Newsreader -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fff8f4",
+                    "tertiary-container": "#706e69",
+                    "outline-variant": "#e1bfb5",
+                    "on-tertiary-fixed": "#1c1c18",
+                    "secondary-fixed-dim": "#a9d1a8",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fff8f4",
+                    "primary": "#9b3100",
+                    "secondary": "#436746",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#f5f1eb",
+                    "background": "#fff8f4",
+                    "surface-container-high": "#efe7e1",
+                    "on-surface-variant": "#59413a",
+                    "on-background": "#1e1b18",
+                    "tertiary-fixed-dim": "#c9c6c0",
+                    "tertiary": "#575651",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#c4edc3",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e6e2dc",
+                    "on-primary-fixed": "#390c00",
+                    "inverse-on-surface": "#f7efea",
+                    "primary-container": "#c1440e",
+                    "primary-fixed-dim": "#ffb59c",
+                    "surface-dim": "#e0d9d3",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#f4ece7",
+                    "on-primary-fixed-variant": "#822800",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#ffeee9",
+                    "on-surface": "#1e1b18",
+                    "primary-fixed": "#ffdbcf",
+                    "on-tertiary-fixed-variant": "#484743",
+                    "secondary-container": "#c4edc3",
+                    "surface-container-low": "#faf2ed",
+                    "outline": "#8d7168",
+                    "surface-variant": "#e9e1dc",
+                    "on-secondary-container": "#496d4b",
+                    "inverse-primary": "#ffb59c",
+                    "surface-container-highest": "#e9e1dc",
+                    "on-secondary-fixed": "#002108",
+                    "inverse-surface": "#33302c",
+                    "surface-tint": "#aa3600",
+                    "on-secondary-fixed-variant": "#2b4e30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "stack-xl": "64px",
+                    "stack-md": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "unit": "4px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "label-md": ["Hanken Grotesk", "sans-serif"],
+                    "label-sm": ["Hanken Grotesk", "sans-serif"],
+                    "body-lg": ["Hanken Grotesk", "sans-serif"],
+                    "display-lg": ["Newsreader", "serif"],
+                    "headline-md": ["Newsreader", "serif"],
+                    "headline-sm": ["Newsreader", "serif"],
+                    "body-md": ["Hanken Grotesk", "sans-serif"],
+                    "title-lg": ["Hanken Grotesk", "sans-serif"],
+                    "display-lg-mobile": ["Newsreader", "serif"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+          font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for the dark table container */
+        .dark-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .dark-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        .dark-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        .dark-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased flex w-full h-screen overflow-hidden">
+<!-- DESKTOP SIDE NAVIGATION -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 z-40 bg-surface-container-low border-r border-outline-variant/10 p-stack-md pt-stack-xl">
+<!-- Brand Header -->
+<div class="mb-stack-xl px-4">
+<h1 class="font-display-lg text-headline-md text-primary mb-1">ZestFlow</h1>
+<div class="flex items-center gap-3 mt-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="ZestFlow Admin" class="w-full h-full object-cover" data-alt="A macro photography shot of an artisanal, dark roasted espresso bean resting on a textured, light cream linen napkin, softly lit from the side to emphasize its rich oils, representing a premium administrative avatar in a boutique hospitality setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_o-ZHCTY1tJGNh1mtMIsuhhWfJXAeLmT2o2GVwiITXOsjqTtdV7U4bl7a9j2RmfH4CHf9Gv72IbPg3JT4vXVKr_HWJf84Aspp98DSQ3aueOjXEZlZXmoXWUBPGMLQuBR1ssWuilCjX9WVWLIQd9JLOyKUMJCeTl3l7jIXpXxHUYZGA54-gXMSO4Hnzflle_AJ9-sfFuyXmxWjDMonGmD8FOV3D_P1lq9xDVSb6tus9zFW3QVsSc_tw5G4ipMYFdRPyY3vKtQLHQLH"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">ZestFlow Admin</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Regional Management</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-2 flex-grow">
+<!-- Overview -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+</li>
+<!-- Approvals (ACTIVE) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold bg-primary-fixed/20 scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+</li>
+<!-- Bulk Import -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">upload_file</span>
+<span class="font-label-md text-label-md">Bulk Import</span>
+</a>
+</li>
+<!-- Hub Audit -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">verified_user</span>
+<span class="font-label-md text-label-md">Hub Audit</span>
+</a>
+</li>
+<!-- Analytics -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-all duration-200 scale-98 active:scale-95 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="mt-auto pb-4">
+<button class="w-full bg-surface-container-high text-on-surface font-label-md text-label-md py-3 rounded-full hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                Generate Report
+            </button>
+</div>
+</nav>
+<!-- MOBILE TOP APP BAR -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile py-4 w-full bg-surface sticky top-0 z-50 shadow-[0_1px_0_rgba(225,191,181,0.1)]">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">ZestFlow</h1>
+<div class="flex items-center gap-4 text-primary">
+<button class="material-symbols-outlined hover:text-primary-container transition-colors duration-200">notifications</button>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Admin Profile Avatar" class="w-full h-full object-cover" data-alt="A macro photography shot of an artisanal, dark roasted espresso bean resting on a textured, light cream linen napkin, softly lit from the side to emphasize its rich oils, representing a premium administrative avatar in a boutique hospitality setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBziNLNfSr39-JnqdrMON3wbAfN1I8gdweQPfpq5d1b2wg0xmYyRt9xK8xFm-XX9_himBZZR3cZI7d4yaL2-PdZZkz5UBcT-A-VCBgfubOTyrsPgdi7l-NwRwbXKqXlCVKCA68m1B4P9bqm4JdgCTgqtsWaEgKxYW30XOgALDlvPuncIQDV3vL5NaeMKUS5eovqUZzrZZYuw8vi46i11e-crwv7D3LjYqpQELHyDz7R7V4oOWvttiEyeG8Hl8XezU5ZNdZX3bArVODQ"/>
+</div>
+</div>
+</header>
+<!-- MOBILE BOTTOM NAV BAR (Contextual representation of SideNav) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-low border-t border-outline-variant/10 z-50 pb-safe">
+<ul class="flex justify-around items-center h-16 px-2">
+<li>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px] mt-1">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center p-2 text-primary" href="#">
+<div class="bg-primary-fixed/30 px-4 py-1 rounded-full mb-1">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+</div>
+<span class="font-label-sm text-[10px]">Approvals</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-label-sm text-[10px] mt-1">Import</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-[10px] mt-1">Audit</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- MAIN CONTENT CANVAS -->
+<main class="flex-1 md:ml-64 h-full overflow-y-auto bg-background pb-24 md:pb-0">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg md:py-stack-xl flex flex-col gap-stack-lg">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary tracking-widest uppercase mb-2">Queue Management</p>
+<h2 class="font-display-lg text-headline-md md:text-display-lg text-on-background">Approval Queue</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Review and curate incoming applications from premium culinary partners. High editorial standards must be maintained.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-surface-container px-4 py-2 rounded-full flex items-center gap-2 border border-outline-variant/20">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">12 Pending</span>
+</div>
+</div>
+</header>
+<!-- DARK THEMED HIGH-FOCUS TABLE SECTION -->
+<section class="bg-inverse-surface rounded-[24px] overflow-hidden shadow-[0_20px_40px_rgba(30,27,24,0.08)] flex flex-col relative border border-inverse-on-surface/5">
+<!-- Table Header / Filters Area -->
+<div class="px-6 py-5 border-b border-inverse-on-surface/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-inverse-surface">
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Pending Partners</h3>
+<div class="flex gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full border border-inverse-on-surface/20 text-inverse-on-surface font-label-md text-label-md hover:bg-inverse-on-surface/10 transition-colors">
+                            All Regions
+                        </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-inverse-on-surface text-inverse-surface font-label-md text-label-md">
+                            Fine Dining
+                        </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full border border-inverse-on-surface/20 text-inverse-on-surface font-label-md text-label-md hover:bg-inverse-on-surface/10 transition-colors">
+                            Cafés
+                        </button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto dark-scroll">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-inverse-on-surface/10 bg-inverse-surface/50">
+<th class="px-6 py-4 font-headline-sm text-[16px] font-medium text-inverse-on-surface/70 w-1/3">Restaurant &amp; Owner</th>
+<th class="px-6 py-4 font-headline-sm text-[16px] font-medium text-inverse-on-surface/70">Location / Concept</th>
+<th class="px-6 py-4 font-headline-sm text-[16px] font-medium text-inverse-on-surface/70 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-inverse-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-inverse-on-surface/5 hover:bg-inverse-on-surface/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-inverse-on-surface/10 flex-shrink-0">
+<img alt="Restaurant Image" class="w-full h-full object-cover" data-alt="A beautifully plated contemporary dish featuring seared scallops with a vibrant green pea purée, microgreens, and a delicate foam, set against a dark, moody background with cinematic lighting suitable for a high-end restaurant profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKbAqAhrYhVsMs5DcS1UghCjLy0lBGU8N5tufgRUfDNGrWwR8KTzYRYX7ra4yw6pxIU-ON6-QBnzTg4mGVoj-lPJsoH--Y7I5Zx9N2UbZUFfCDJV2fRSXSUzRLIfNKk1GoSnVrWQoLIIOGVhb5w_8kyzQgOxu5D80MAwaiMVb68RRk8b1siW8Q9tCCJ82Q-1WKzfeh6SsXHHmQGxRLIvt4cEkiQ-pcAEPFgSiTgYa0u0zY-djOpwUrtQi2vyMvOuB8glaFuRh7tFrf"/>
+</div>
+<div>
+<p class="font-title-lg text-[18px] text-inverse-on-surface group-hover:text-primary-fixed-dim transition-colors">Lumina Botanica</p>
+<p class="font-label-sm text-inverse-on-surface/60 mt-1">Elena Rostova • Applied 2h ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md text-inverse-on-surface/90">West End, District 4</p>
+<p class="font-label-sm text-inverse-on-surface/50 mt-1">Modern European • Foraging Focus</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button aria-label="Reject" class="w-10 h-10 rounded-full border border-inverse-on-surface/20 flex items-center justify-center text-inverse-on-surface/70 hover:text-error hover:border-error hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<button class="px-5 py-2 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md hover:bg-primary-fixed-dim transition-colors shadow-[0_4px_14px_rgba(255,181,156,0.15)] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                                            Approve
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-inverse-on-surface/5 hover:bg-inverse-on-surface/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-inverse-on-surface/10 flex-shrink-0">
+<img alt="Restaurant Image" class="w-full h-full object-cover" data-alt="An artisanal sourdough loaf resting on a rustic wooden cutting board, dusted with flour, beside a small bowl of whipped herb butter, captured in warm, natural morning light to convey a premium bakery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAktLrYx_VVqmiVgFWsdcKkDmWg3yBguNeub10jLYqPWyWJKTnvET01Rq6JIy3IN7o2fdnv47KTmt4nMAsAfv2nXiJrYvxJFDBvtJXXxowszLMe-CA64JI2yvxLtB5GWzwDcugZIpJrL85TJmvap6zy9JbhEcqOnsF0luak1__Yjdq5IFPXZuTNU-IN5WwigkjoBbF541vFMlhMDx1HrcSdEnpl6exPB7JmYZ6yqKFO4SmYWD0TFZOjLEMB63zQ6bOKpJRhtbXyk27s"/>
+</div>
+<div>
+<p class="font-title-lg text-[18px] text-inverse-on-surface group-hover:text-primary-fixed-dim transition-colors">Hearth &amp; Grain</p>
+<p class="font-label-sm text-inverse-on-surface/60 mt-1">Marcus Thorne • Applied 4h ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md text-inverse-on-surface/90">Historic Quarter</p>
+<p class="font-label-sm text-inverse-on-surface/50 mt-1">Artisan Bakery • Wood-fired</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button aria-label="Reject" class="w-10 h-10 rounded-full border border-inverse-on-surface/20 flex items-center justify-center text-inverse-on-surface/70 hover:text-error hover:border-error hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<button class="px-5 py-2 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md hover:bg-primary-fixed-dim transition-colors shadow-[0_4px_14px_rgba(255,181,156,0.15)] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                                            Approve
+                                        </button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-inverse-on-surface/5 hover:bg-inverse-on-surface/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden border border-inverse-on-surface/10 flex-shrink-0 bg-inverse-on-surface/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-inverse-on-surface/40 text-[24px]">restaurant</span>
+</div>
+<div>
+<p class="font-title-lg text-[18px] text-inverse-on-surface group-hover:text-primary-fixed-dim transition-colors">Silk Road Spice</p>
+<p class="font-label-sm text-inverse-on-surface/60 mt-1">Anika Patel • Applied 1d ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<p class="font-body-md text-inverse-on-surface/90">Southside Market</p>
+<p class="font-label-sm text-inverse-on-surface/50 mt-1">Pan-Asian Heritage • Tapas</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button aria-label="Reject" class="w-10 h-10 rounded-full border border-inverse-on-surface/20 flex items-center justify-center text-inverse-on-surface/70 hover:text-error hover:border-error hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<button class="px-5 py-2 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md hover:bg-primary-fixed-dim transition-colors shadow-[0_4px_14px_rgba(255,181,156,0.15)] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                                            Approve
+                                        </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination -->
+<div class="px-6 py-4 bg-inverse-surface/80 border-t border-inverse-on-surface/10 flex justify-between items-center">
+<p class="font-label-sm text-inverse-on-surface/50">Showing 1-3 of 12</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-inverse-on-surface/30 cursor-not-allowed">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-inverse-on-surface/10 text-inverse-on-surface">1</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-inverse-on-surface/70 hover:bg-inverse-on-surface/5">2</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-inverse-on-surface/70 hover:bg-inverse-on-surface/5">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

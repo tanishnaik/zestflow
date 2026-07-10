@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu Management - ZestFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff8f4",
+                      "tertiary-container": "#706e69",
+                      "outline-variant": "#e1bfb5",
+                      "on-tertiary-fixed": "#1c1c18",
+                      "secondary-fixed-dim": "#a9d1a8",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "primary": "#9b3100",
+                      "secondary": "#436746",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#f5f1eb",
+                      "background": "#fff8f4",
+                      "surface-container-high": "#efe7e1",
+                      "on-surface-variant": "#59413a",
+                      "on-background": "#1e1b18",
+                      "tertiary-fixed-dim": "#c9c6c0",
+                      "tertiary": "#575651",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#c4edc3",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#e6e2dc",
+                      "on-primary-fixed": "#390c00",
+                      "inverse-on-surface": "#f7efea",
+                      "primary-container": "#c1440e",
+                      "primary-fixed-dim": "#ffb59c",
+                      "surface-dim": "#e0d9d3",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#f4ece7",
+                      "on-primary-fixed-variant": "#822800",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#ffeee9",
+                      "on-surface": "#1e1b18",
+                      "primary-fixed": "#ffdbcf",
+                      "on-tertiary-fixed-variant": "#484743",
+                      "secondary-container": "#c4edc3",
+                      "surface-container-low": "#faf2ed",
+                      "outline": "#8d7168",
+                      "surface-variant": "#e9e1dc",
+                      "on-secondary-container": "#496d4b",
+                      "inverse-primary": "#ffb59c",
+                      "surface-container-highest": "#e9e1dc",
+                      "on-secondary-fixed": "#002108",
+                      "inverse-surface": "#33302c",
+                      "surface-tint": "#aa3600",
+                      "on-secondary-fixed-variant": "#2b4e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-xl": "64px",
+                      "stack-md": "16px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "unit": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg": [
+                              "Newsreader"
+                      ],
+                      "headline-md": [
+                              "Newsreader"
+                      ],
+                      "headline-sm": [
+                              "Newsreader"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "Newsreader"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden font-body-md text-body-md">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden lg:flex flex-col h-screen sticky top-0 py-stack-lg bg-surface-container-low border-r border-outline-variant/20 docked left-0 w-64 z-50 shrink-0">
+<div class="px-margin-desktop mb-stack-lg flex items-center gap-unit">
+<span class="font-headline-md text-headline-md text-primary">ZestFlow</span>
+</div>
+<div class="px-margin-desktop mb-stack-lg flex flex-col items-center text-center">
+<img alt="Merchant Profile Picture" class="w-20 h-20 rounded-full object-cover mb-stack-sm shadow-sm" data-alt="A professional headshot of a restaurant merchant, soft warm lighting, neutral cream background, high-end editorial photography style, warm earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFG7Rbf-M1dQbUG1NyRe0yxndGJZtb8yZXKWQobcQJDH75Xa398W9XiqvxH0Az34yDmzp1BfvGBVqfUchPNVlkXbvA2ua11sgToKuJw_F4o4Jt6DmUHxZSpvnzFgQWlyul2ppnAy3Jk9m5rhit2gKVeRkQLju_r7GaTCT2JZ_oG-6vb_ldkvMfmorRtoduxa4DPQH2-CyG2NohTs0qiSRGTiXyLsUtY8qkFpmGHn_kczFBVDU9z2vAnHWrE52emdekAiU1NHnEReqo"/>
+<h2 class="font-title-lg text-title-lg text-on-surface">ZestFlow Merchant</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Premium Kitchen Partner</p>
+</div>
+<ul class="flex flex-col gap-unit flex-1 px-4">
+<li>
+<a class="flex items-center gap-stack-sm px-4 py-3 rounded-r-full text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-4 py-3 rounded-r-full text-primary bg-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-label-md text-label-md">Menu Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-4 py-3 rounded-r-full text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">list_alt</span>
+<span class="font-label-md text-label-md">Order Queue</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-4 py-3 rounded-r-full text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-4 py-3 rounded-r-full text-on-surface-variant hover:bg-surface-variant/30 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+</ul>
+<div class="px-margin-desktop mt-auto">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded-full hover:bg-primary transition-colors flex items-center justify-center gap-unit">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                View Live Store
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+<!-- TopAppBar (Mobile & General Header) -->
+<header class="bg-background/80 backdrop-blur-md sticky top-0 z-40 px-margin-mobile md:px-margin-desktop py-stack-md flex justify-between items-center w-full lg:hidden border-b border-outline-variant/10">
+<div class="flex items-center gap-unit">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">ZestFlow</span>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto w-full flex">
+<!-- Canvas -->
+<div class="flex-1 max-w-[1000px] mx-auto p-margin-mobile md:p-margin-desktop w-full pb-32 lg:pb-margin-desktop">
+<header class="mb-stack-xl flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-unit">Curate Your Flavors</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Manage your active offerings, refine details, and ensure your menu reflects the highest standards of culinary excellence.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-variant/50 transition-colors flex items-center gap-unit">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                            Import JSON
+                        </button>
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-unit shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            New Dish
+                        </button>
+</div>
+</header>
+<!-- Filter Chips -->
+<div class="flex gap-stack-sm overflow-x-auto scrollbar-hide mb-stack-lg pb-unit">
+<button class="px-5 py-1.5 rounded-full bg-on-surface text-surface font-label-md text-label-md whitespace-nowrap">All Dishes</button>
+<button class="px-5 py-1.5 rounded-full border border-on-surface/20 text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant/30 transition-colors">Appetizers</button>
+<button class="px-5 py-1.5 rounded-full border border-on-surface/20 text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant/30 transition-colors">Mains</button>
+<button class="px-5 py-1.5 rounded-full border border-on-surface/20 text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant/30 transition-colors">Desserts</button>
+<button class="px-5 py-1.5 rounded-full border border-on-surface/20 text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-variant/30 transition-colors">Beverages</button>
+</div>
+<!-- Bento Grid for Menu Items -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Menu Item Card 1 -->
+<article class="bg-surface-container-lowest rounded-[24px] border border-on-surface/5 overflow-hidden group hover:shadow-[0_20px_40px_-10px_rgba(30,27,24,0.06)] transition-all duration-300 cursor-pointer flex flex-col h-full">
+<div class="relative h-48 overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A beautifully plated Truffle Mushroom Risotto, garnished with fresh herbs and shaved parmesan, photographed from top-down with soft window light, high-end culinary magazine style, set on a textured ceramic plate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdqFYG6aqBeWideJ9HLPqUWM-eHZuRYBdjkUWoxm3V4HxuovUKxrGDjX3yc_VaWWlXeKmbtphp5BJGfAHkEMYnaMmpMT-1CG9j6f2q3jFnvO8YhQISDoMXGK1itni8aU_fPhv_wCjEL0PjU1MpeOF1SMKls1LyoH4r-JEmv2qqrz1jGKbQt2DP1rF9O8DVTmayYouS3Sgm_NOLVmtUIUpniuJEBTT_57SmnWR8zQR9m2Tu4JvMhNNw2YF37HudBfUB2WT0gAi5wM4b"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Active</span>
+</div>
+</div>
+<div class="p-stack-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-unit">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Truffle Mushroom Risotto</h3>
+<span class="font-title-lg text-title-lg text-primary">$28</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md line-clamp-2">Arborio rice slow-cooked with wild mushrooms, finished with truffle oil and aged parmesan.</p>
+<div class="mt-auto flex flex-wrap gap-2 mb-stack-md">
+<span class="px-2 py-1 rounded border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low">Vegetarian</span>
+<span class="px-2 py-1 rounded border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low">Gluten-Free</span>
+</div>
+<div class="flex justify-between items-center pt-stack-sm border-t border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mains</span>
+<div class="flex gap-2">
+<button aria-label="Edit dish" class="p-1.5 rounded-full text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="More options" class="p-1.5 rounded-full text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Menu Item Card 2 -->
+<article class="bg-surface-container-lowest rounded-[24px] border border-on-surface/5 overflow-hidden group hover:shadow-[0_20px_40px_-10px_rgba(30,27,24,0.06)] transition-all duration-300 cursor-pointer flex flex-col h-full ring-2 ring-primary ring-offset-2 ring-offset-background">
+<div class="relative h-48 overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A close-up of Saffron Infused Sea Bass, resting on a bed of bright green pea puree, elegant minimalist plating, soft diffused lighting, professional food photography, warm highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMiuxpr_dhYxyFjk8HZCLYLEehDboY4ZyeRN9UcjIyqwvFGb3dlGsoniN3uZ0xePb5FL_xVkhw-YoI0yGRcbm_-gv2NWKrGYY2eZlHS1k-gvET8_R14HO_gfih2B7cxUJoVOkRX_yRYn8-qlrYhHuY_QeD9Gk2oStF5yhPxU9OyH-3yLhAFaug_IITRpAkCLBsH_pCfQvfhlFCXlWvY19Yb0am45nBzJBm-FwpY7bWNyHxMZLj07HLcalWle-7t74D5adg6xmNI1zB"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Active</span>
+</div>
+</div>
+<div class="p-stack-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-unit">
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Saffron Sea Bass</h3>
+<span class="font-title-lg text-title-lg text-primary">$42</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md line-clamp-2">Pan-seared Chilean sea bass with a delicate saffron velouté and spring pea puree.</p>
+<div class="mt-auto flex flex-wrap gap-2 mb-stack-md">
+<span class="px-2 py-1 rounded border border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low">Seafood</span>
+</div>
+<div class="flex justify-between items-center pt-stack-sm border-t border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mains</span>
+<div class="flex gap-2">
+<button aria-label="Edit dish" class="p-1.5 rounded-full text-on-surface bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Add New Card (Empty State) -->
+<article class="bg-surface-container-low rounded-[24px] border border-dashed border-outline-variant/60 hover:border-primary transition-colors duration-300 cursor-pointer flex flex-col h-full min-h-[350px] items-center justify-center text-center p-stack-lg">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-3xl">add_circle</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-unit">Create New Dish</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Add a new culinary masterpiece to your active menu.</p>
+</article>
+</div>
+</div>
+<!-- Dish Details Sidebar (Right Drawer) -->
+<aside class="hidden xl:flex flex-col w-[400px] border-l border-outline-variant/20 bg-surface-container-lowest shrink-0 shadow-[-10px_0_30px_rgba(0,0,0,0.03)] h-full overflow-y-auto">
+<div class="sticky top-0 bg-surface-container-lowest/90 backdrop-blur-md z-10 p-stack-md border-b border-outline-variant/20 flex justify-between items-center">
+<h2 class="font-title-lg text-title-lg text-on-surface">Dish Details</h2>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-variant/50 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-stack-md flex-1">
+<div class="aspect-video rounded-xl overflow-hidden mb-stack-md relative bg-surface-variant group">
+<img class="w-full h-full object-cover" data-alt="A close-up of Saffron Infused Sea Bass, resting on a bed of bright green pea puree, elegant minimalist plating, soft diffused lighting, professional food photography, warm highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPLMvut2aZvMATPy-S8y7smBq5vk8UvoMaZ_aKpgspq1S3vhHHxjNsRQibDSw3Hqspwe_5LDFmL7jecs2w7M7iAd4eUuPvOajSNYbjUJ-vK0d000Kt60pX9eKP1YQnYQp3fAyffzMxP9KKTBSaC1EZTEpHXno456If8NlA5_VTYbIHFlb80RLtC_9v1KGeCatznKf1OdSD8EVhqtTEyb-byB_hIISZjXGn75IW1P2h6oY3WfJ6J3Uxs8NvyIr0LpMyuiKuWU-vNCf0"/>
+<button class="absolute inset-0 bg-on-background/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-surface text-3xl">photo_camera</span>
+</button>
+</div>
+<form class="space-y-stack-md">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant/30">
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Status</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Visible to customers</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-unit">Dish Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" type="text" value="Saffron Sea Bass"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-unit">Price ($)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow" type="number" value="42.00"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-unit">Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow appearance-none">
+<option>Appetizers</option>
+<option selected="">Mains</option>
+<option>Desserts</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-unit">Description</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow resize-none" rows="3">Pan-seared Chilean sea bass with a delicate saffron velouté and spring pea puree.</textarea>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-unit">Dietary Tags</label>
+<div class="flex flex-wrap gap-2 mb-2">
+<span class="px-3 py-1 rounded-full bg-on-surface text-surface font-label-sm text-label-sm flex items-center gap-1 cursor-pointer">Seafood <span class="material-symbols-outlined text-[14px]">close</span></span>
+<span class="px-3 py-1 rounded-full border border-outline-variant/50 text-on-surface-variant font-label-sm text-label-sm border-dashed hover:border-primary hover:text-primary cursor-pointer transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">add</span> Add Tag</span>
+</div>
+</div>
+</form>
+</div>
+<div class="p-stack-md border-t border-outline-variant/20 sticky bottom-0 bg-surface-container-lowest mt-auto flex gap-3">
+<button class="flex-1 py-3 rounded-full border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-variant/50 transition-colors">Discard</button>
+<button class="flex-1 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm">Save Changes</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-surface/95 backdrop-blur-lg border-t border-outline-variant/10 shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-label-sm text-label-sm mt-1">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">list_alt</span>
+<span class="font-label-sm text-label-sm mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

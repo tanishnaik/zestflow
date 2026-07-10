@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZestFlow - Shopping Bag</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f4",
+                        "tertiary-container": "#706e69",
+                        "outline-variant": "#e1bfb5",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "secondary-fixed-dim": "#a9d1a8",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fff8f4",
+                        "primary": "#9b3100",
+                        "secondary": "#436746",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#f5f1eb",
+                        "background": "#fff8f4",
+                        "surface-container-high": "#efe7e1",
+                        "on-surface-variant": "#59413a",
+                        "on-background": "#1e1b18",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "tertiary": "#575651",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#c4edc3",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e6e2dc",
+                        "on-primary-fixed": "#390c00",
+                        "inverse-on-surface": "#f7efea",
+                        "primary-container": "#c1440e",
+                        "primary-fixed-dim": "#ffb59c",
+                        "surface-dim": "#e0d9d3",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f4ece7",
+                        "on-primary-fixed-variant": "#822800",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#ffeee9",
+                        "on-surface": "#1e1b18",
+                        "primary-fixed": "#ffdbcf",
+                        "on-tertiary-fixed-variant": "#484743",
+                        "secondary-container": "#c4edc3",
+                        "surface-container-low": "#faf2ed",
+                        "outline": "#8d7168",
+                        "surface-variant": "#e9e1dc",
+                        "on-secondary-container": "#496d4b",
+                        "inverse-primary": "#ffb59c",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-secondary-fixed": "#002108",
+                        "inverse-surface": "#33302c",
+                        "surface-tint": "#aa3600",
+                        "on-secondary-fixed-variant": "#2b4e30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-xl": "64px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Newsreader"],
+                        "headline-md": ["Newsreader"],
+                        "headline-sm": ["Newsreader"],
+                        "body-md": ["Hanken Grotesk"],
+                        "title-lg": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Newsreader"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen relative overflow-hidden">
+<!-- Background Context (Dummy Menu Page) -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="bg-cover bg-center w-full h-full filter blur-sm" data-alt="A beautifully plated traditional Indian Mangalorean Fish Curry, rich red sauce, garnished with fresh cilantro, resting on a rustic ceramic plate atop a dark wooden table. Soft, natural window light emphasizes the vibrant colors and appetizing texture of the dish. Editorial minimalism, high contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_UQwRso0QjfUzhv-yyP6KHsrjwlCDoBmV8OravawSzTUUE_W5gt-f5s8nLTxI4QlApA8_Nix4A__skEFM7f6PdyDoPQKtzMLkaZnaAq5aQLMPMGWdswuSlDcUg1WrJ8tZVZvKcsiHEH-rCLAxqC0Y2ohelh-ug_lCKQY-_RBeQsxBKfYwcKQxNAKRV6bnfP_CzzeK_aOnkeFaaZyGS7bapxLzCL6AqI4L6aQApDLpVat9athH_UQm85Si_8Ve_mOq55mCqzH4WqBa')"></div>
+</div>
+<!-- Backdrop Overlay -->
+<div class="fixed inset-0 bg-on-background/15 backdrop-blur-[15px] z-40 transition-opacity duration-300"></div>
+<!-- Cart Drawer -->
+<aside class="fixed right-0 top-0 bottom-0 w-full md:w-[400px] bg-surface-container-lowest z-50 shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-0 overflow-y-auto">
+<!-- Grabber Handle (Mobile Only) -->
+<div class="md:hidden w-full flex justify-center pt-4 pb-2">
+<div class="w-12 h-1 bg-outline-variant rounded-full"></div>
+</div>
+<!-- Header -->
+<header class="flex justify-between items-center px-6 py-5 border-b border-outline-variant/30 sticky top-0 bg-surface-container-lowest z-10">
+<h2 class="font-headline-sm text-headline-sm text-on-background">Your Bag</h2>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</header>
+<!-- Content Area -->
+<div class="flex-1 px-6 py-6 space-y-stack-lg">
+<!-- Delivery Address Summary -->
+<section class="bg-surface-container-low rounded-xl p-4 flex gap-4 items-start border border-outline-variant/20">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-background mb-1">Delivering to Home</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">123 Culinary Ave, Apt 4B, Food District</p>
+<button class="font-label-sm text-label-sm text-primary mt-2 uppercase tracking-wider hover:underline">Change</button>
+</div>
+</section>
+<!-- Cart Items -->
+<section class="space-y-6">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-outline-variant/30">
+<img alt="Mangalorean Fish Curry" class="w-full h-full object-cover" data-alt="Close up of a steaming bowl of Mangalorean Fish Curry with vibrant red coconut base, garnished with a sprig of curry leaves. Editorial food photography style, bright and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQm5SJtyt9fb-3NrDjFas9nUkWLhq1IDfhIlbtm--zrcOJDkTGw-3XJFt_T99gz6U33lsh0fF1FbO2SLKsCbCNLkFkzpcssGibzen3E8Op-HA24pLNThMoV2uemqI6YAZMvxmbAVAJeCMRrsKZjaVuEuISLGyOd4jSOXQaHdq0QJp5fQrzVYn-b2FdXPOzk88H5VPuOTX_HcCZ0G1HcgOPQLhGAqeDFSnih1HpnVkiBL-Z3J6nfW_bSjPdR7Oefp-T4xW4L38fZq7k"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-background leading-tight">Mangalorean Fish Curry</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Spicy coconut base</p>
+</div>
+<span class="font-label-md text-label-md text-on-background">$24.00</span>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="remove">remove</span>
+</button>
+<span class="font-label-md text-label-md w-4 text-center">1</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-outline-variant/30">
+<img alt="Neer Dosa" class="w-full h-full object-cover" data-alt="Stack of thin, lacy Neer Dosa served on a pristine white ceramic plate. Minimalist presentation, soft morning light casting gentle shadows. Premium editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBytjU2v3MXjfC1mr9OqZHxDSYSdu9vxdx4fvQZLRBjU0lMVRumD-SUpY5A26HDcHFMqr31iBfH9Jfpt9HnHO02NpYsKmh4uGiO_ublc9eYRKGkIPioA1fihCQo4Pl-WJavTVj5q5sfOO_eLdgJlkv9vl5hNQYhZVJc_l628dWPJOUVTt7Fpy368jQy8xGIRq6AwnsFSXPHfRu7Ik2A6pKLT_6FZL5yhqOYTWgYmRgaw0t1jR7r0tc3gT_m_74D0KvNVq59JToRb4GC"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-background leading-tight">Neer Dosa</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Set of 3</p>
+</div>
+<span class="font-label-md text-label-md text-on-background">$8.50</span>
+</div>
+<div class="flex items-center gap-3 mt-2">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="remove">remove</span>
+</button>
+<span class="font-label-md text-label-md w-4 text-center">2</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Notes -->
+<section>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md hover:underline w-fit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_note">edit_note</span>
+                    Add cooking instructions
+                </button>
+</section>
+<!-- Cost Breakdown -->
+<section class="border-t border-outline-variant/30 pt-6 space-y-3">
+<div class="flex justify-between text-on-surface-variant font-body-md text-body-md">
+<span>Subtotal</span>
+<span>$41.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-body-md text-body-md">
+<span>Delivery Fee</span>
+<span>$3.50</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-body-md text-body-md">
+<span>Taxes</span>
+<span>$4.20</span>
+</div>
+<div class="flex justify-between text-on-background font-title-lg text-title-lg pt-3 border-t border-outline-variant/10">
+<span>Total</span>
+<span>$48.70</span>
+</div>
+</section>
+</div>
+<!-- Sticky Footer CTA -->
+<footer class="p-6 bg-surface-container-lowest border-t border-outline-variant/20 sticky bottom-0 z-10 shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.05)]">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-4 rounded-full transition-colors flex justify-between px-6 items-center">
+<span>Proceed to Checkout</span>
+<span class="font-bold">$48.70</span>
+</button>
+</footer>
+</aside>
+</body></html>
