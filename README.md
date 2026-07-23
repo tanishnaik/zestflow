@@ -1,81 +1,244 @@
-ZestFlow MERN Stack Platform
-ZestFlow is a premium Indian dining discovery, food ordering, and logistics platform built from scratch with React 19, Vite, Tailwind CSS, Framer Motion, Node.js, Express, and MongoDB.
+# ZestFlow – MERN Stack Food Delivery & Logistics Platform
 
-Folder Structure
+ZestFlow is a premium Indian dining discovery, food ordering, and logistics platform built with the MERN Stack. It enables customers to discover restaurants, place orders, merchants to manage restaurants and menus, delivery partners to fulfill orders, and administrators to oversee the complete platform.
+
+---
+
+# Tech Stack
+
+### Frontend
+- React 19
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Axios
+- React Router
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Express Validator
+
+---
+
+# Features
+
+### Customer
+- User Registration & Login
+- Browse Restaurants
+- Search & Filter Restaurants
+- View Restaurant Menus
+- Add Items to Cart
+- Secure Checkout
+- Order Tracking
+- Location Detection
+
+### Merchant
+- Restaurant Registration
+- Manage Restaurant Profile
+- Add/Edit/Delete Menu Items
+- Upload Food Images
+- Accept or Reject Orders
+- Update Order Status
+
+### Delivery Partner
+- Driver Registration & Login
+- Toggle Online/Offline Status
+- Accept Delivery Requests
+- Track Delivery Progress
+- Update Delivery Status
+
+### Admin
+- Dashboard Analytics
+- Monitor Platform Activity
+- Approve Regional Hub Requests
+- Import Restaurant Data using CSV
+- Manage Restaurants & Orders
+
+---
+
+# Project Structure
+
+```
 Rasoi/
+│
 ├── backend/
-│   ├── config/          # DB config, security setup
-│   ├── controllers/     # Controller logic for Auth, Restaurants, Orders, Hubs
-│   ├── middlewares/     # Auth protection, error logging, uploads
-│   ├── models/          # User, Restaurant, MenuItem, Order, Hub schemas
-│   ├── routes/          # Express routing (Auth, Restaurant, Order, Admin)
-│   ├── uploads/         # Local folder for assets / uploads (includes sample CSV)
-│   ├── validators/      # express-validator inputs schema
-│   ├── server.js        # Main entry point
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── uploads/
+│   ├── validators/
+│   ├── server.js
 │   ├── package.json
 │   └── .env
+│
 └── frontend/
     ├── src/
-    │   ├── assets/      # Icons, branding
-    │   ├── components/  # Shared layouts, ProtectedRoute
-    │   ├── context/     # AuthContext & CartContext
-    │   ├── pages/       # Customer, Merchant, Admin, Driver pages
-    │   ├── services/    # Axios HTTP api endpoints
-    │   ├── App.jsx      # Router configs
-    │   ├── index.css    # Tailwind + Custom overrides
-    │   └── main.jsx     # Root rendering
+    │   ├── assets/
+    │   ├── components/
+    │   ├── context/
+    │   ├── pages/
+    │   ├── services/
+    │   ├── App.jsx
+    │   ├── index.css
+    │   └── main.jsx
+    │
     ├── package.json
     ├── tailwind.config.js
     └── vite.config.js
-Environment Variables
-Backend (backend/.env)
+```
+
+---
+
+# Environment Variables
+
+Create a `.env` file inside the **backend** folder.
+
+```env
 PORT=5000
-MONGO_URI=mongodb+srv://vernekarvaishnav05_db_user:AblSBZ8994wqKAti@cluster0.kh1kx0q.mongodb.net/zestflow
-JWT_SECRET=supersecretjwtkeyforzestflowpremiumculinarylogistics
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+
 CLIENT_URL=http://localhost:5173
+
 NODE_ENV=development
-Running the Application
-1. Database Connection
-The application automatically connects to the MongoDB cluster using the pre-configured MONGO_URI in .env (it resolves to a dedicated database named zestflow).
+```
 
-2. Run Backend API
-Open a terminal in the backend/ folder and run:
+> **Note:** Never commit your actual MongoDB URI or JWT Secret to GitHub. Replace them with your own credentials.
 
-# Install dependencies (already completed)
+---
+
+# Installation
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/zestflow.git
+
+cd zestflow
+```
+
+---
+
+# Backend Setup
+
+```bash
+cd backend
+
 npm install
 
-# Start server
 npm run dev
-# or
-npm start
-The backend API server will run at http://localhost:5000.
+```
 
-3. Run Frontend
-Open another terminal in the frontend/ folder and run:
+Backend runs at
 
-# Install dependencies (already completed)
+```
+http://localhost:5000
+```
+
+---
+
+# Frontend Setup
+
+Open another terminal.
+
+```bash
+cd frontend
+
 npm install
 
-# Start Vite React dev server
 npm run dev
-The React frontend dashboard will run at http://localhost:5173.
+```
 
-End-to-End Roles & Workflows
-Client (Customer):
-Registers/Logins as Client.
-Refines dining selection (Sorts, Price Quotients, Delivery types).
-Automatically detects location, reviews Curated Collections, clicks card to read menus.
-Adds signature dishes to the Shopping Bag drawer, checks out.
-Merchant:
-Registers/Logins as Merchant (creates their restaurant profile automatically).
-Monitors active incoming queue, accepts/rejects, transitions to preparation, and flags ready for pickup.
-Edits recipes/inventories or publishes new dishes with image file uploads.
-Logistics Partner (Driver):
-Registers/Logins as Driver.
-Toggles online duty status.
-Securely claims active tenders, uses stepper interface (Arrived -> Transit -> Handoff) to coordinate.
-Director (Admin):
-Registers/Logins as Director (Admin).
-Monitors regional oversight metrics, checks heatmap status.
-Syncs datasets by importing restaurant CSV fragments (e.g. backend/uploads/sample_restaurants.csv).
-Approves regional hub audit requests.
+Frontend runs at
+
+```
+http://localhost:5173
+```
+
+---
+
+# Database
+
+The application connects to MongoDB using the connection string specified in the `.env` file.
+
+---
+
+# User Roles & Workflow
+
+## Customer
+
+- Register/Login
+- Browse Restaurants
+- Search & Filter
+- View Menus
+- Add Items to Cart
+- Checkout
+- Track Orders
+
+---
+
+## Merchant
+
+- Register Restaurant
+- Manage Restaurant Profile
+- Add/Edit Menu Items
+- Upload Images
+- Accept Orders
+- Mark Orders Ready
+
+---
+
+## Delivery Partner
+
+- Register/Login
+- Go Online
+- Accept Deliveries
+- Update Delivery Progress
+- Complete Orders
+
+---
+
+## Admin
+
+- Login
+- Monitor Platform Metrics
+- Import Restaurant Data (CSV)
+- Approve Hub Requests
+- Manage Restaurants and Orders
+
+---
+
+# API Modules
+
+- Authentication
+- Restaurants
+- Menu Management
+- Orders
+- Delivery
+- Admin
+- Regional Hubs
+
+---
+
+# Future Enhancements
+
+- Online Payment Gateway
+- Push Notifications
+- Live Order Tracking
+- Restaurant Ratings & Reviews
+- AI-Based Food Recommendations
+- Multi-language Support
+
+---
+
+# License
+
+This project is developed for educational and portfolio purposes.
