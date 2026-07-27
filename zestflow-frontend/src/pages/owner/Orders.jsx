@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { getSocketUrl } from '../../services/socket';
 import { getData, getList, formatOrderId, ORDER_STATUS_LABELS } from '../../utils/apiHelpers';
 
 const Orders = () => {
@@ -30,9 +31,11 @@ const Orders = () => {
   };
 
   useEffect(() => {
+    let socket;
+
     import('socket.io-client').then(({ io }) => {
       if (!restaurantId) return;
-      const socket = io(); // Connects to the same host
+      socket = io(getSocketUrl());
       socket.emit('join', `restaurant:${restaurantId}`);
       
       socket.on('tender:new_order', (newOrder) => {
@@ -43,8 +46,11 @@ const Orders = () => {
         setOrders(prev => prev.map(o => o._id === orderId ? { ...o, status } : o));
       });
 
-      return () => socket.disconnect();
     });
+
+    return () => {
+      if (socket) socket.disconnect();
+    };
   }, [restaurantId]);
 
   const updateStatus = async (orderId, status) => {

@@ -8,6 +8,9 @@ const { connectDB } = require('./src/config/db');
 const socketHandler = require('./src/socket/socket.handler');
 
 const PORT = process.env.PORT || 5000;
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(',').map((origin) => origin.trim()).filter(Boolean)
+  : [];
 
 async function bootstrap() {
   try {
@@ -20,7 +23,7 @@ async function bootstrap() {
     // Attach Socket.io
     const io = new Server(httpServer, {
       cors: {
-        origin: process.env.CLIENT_URL || '*',
+        origin: allowedOrigins.length > 0 ? allowedOrigins : '*',
         methods: ['GET', 'POST'],
         credentials: true,
       },

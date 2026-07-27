@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../../services/api';
+import { getSocketUrl } from '../../services/socket';
 import { getData, formatOrderId, ORDER_STATUS_LABELS, ORDER_TRACKING_STEPS } from '../../utils/apiHelpers';
 
 const OrderTracking = () => {
@@ -13,7 +14,7 @@ const OrderTracking = () => {
     
     let socket;
     import('socket.io-client').then(({ io }) => {
-      socket = io();
+      socket = io(getSocketUrl());
       socket.emit('join', `order:${id}`);
       
       socket.on('order:status_changed', (data) => {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
+import { getSocketUrl } from '../../services/socket';
 import { getData, formatOrderId, ORDER_STATUS_LABELS } from '../../utils/apiHelpers';
 
 const ActiveTask = () => {
@@ -17,7 +18,7 @@ const ActiveTask = () => {
     
     let socket;
     import('socket.io-client').then(({ io }) => {
-      socket = io();
+      socket = io(getSocketUrl());
       socket.emit('join', `order:${activeTask._id}`);
       
       socket.on('order:status_changed', (data) => {
