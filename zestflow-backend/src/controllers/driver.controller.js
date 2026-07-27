@@ -99,7 +99,7 @@ const updateLocation = async (req, res, next) => {
 
     if (activeOrder) {
       const io = req.app.get('io');
-      io.to(`order:${activeOrder._id}`).emit('driver:location_update', { lat, lng, orderId: activeOrder._id });
+      io?.to(`order:${activeOrder._id}`).emit('driver:location_update', { lat, lng, orderId: activeOrder._id });
     }
 
     return success(res, null); // Keep response small for high-freq polling
@@ -154,7 +154,7 @@ const acceptTender = async (req, res, next) => {
     await order.save();
 
     const io = req.app.get('io');
-    io.to(`order:${order._id}`).emit('order:status_changed', { status: 'out_for_delivery', orderId: order._id });
+    io?.to(`order:${order._id}`).emit('order:status_changed', { status: 'out_for_delivery', orderId: order._id });
 
     return success(res, order, 'Order accepted');
   } catch (err) { next(err); }
@@ -206,7 +206,7 @@ const completeDelivery = async (req, res, next) => {
     );
 
     const io = req.app.get('io');
-    io.to(`order:${order._id}`).emit('order:status_changed', { status: 'delivered', orderId: order._id });
+    io?.to(`order:${order._id}`).emit('order:status_changed', { status: 'delivered', orderId: order._id });
 
     return success(res, null, 'Delivery completed!');
   } catch (err) { next(err); }

@@ -1,16 +1,23 @@
-# ZestFlow Deployment
+# ZestFlow Vercel Deployment
 
-## Backend on Render
+Deploy this repo as two Vercel projects from the same GitHub repository:
 
-Use the existing `render.yaml` Blueprint, or create a Web Service manually with:
+- Backend project root: `zestflow-backend`
+- Frontend project root: `zestflow-frontend`
 
-- Root directory: `zestflow-backend`
-- Runtime: Node
-- Build command: `npm install`
-- Start command: `npm start`
-- Health check path: `/api/health`
+Do not deploy the repository root as a single Vercel project; the frontend and backend have separate package files and deployment settings.
 
-Set these Render environment variables:
+## Backend API
+
+Import the GitHub repo into Vercel and configure:
+
+- Project root directory: `zestflow-backend`
+- Framework preset: Other
+- Build command: leave empty
+- Output directory: leave empty
+- Install command: `npm install`
+
+Set these backend environment variables in Vercel:
 
 - `NODE_ENV=production`
 - `MONGODB_URI=<your MongoDB connection string>`
@@ -22,28 +29,32 @@ Set these Render environment variables:
 - `CLOUDINARY_API_KEY=<your value>`
 - `CLOUDINARY_API_SECRET=<your value>`
 - `ADMIN_REGISTRATION_CODE=<your admin code>`
-- `CLIENT_URL=https://your-vercel-app.vercel.app`
+- `CLIENT_URL=https://your-frontend-project.vercel.app`
 - `RATE_LIMIT_WINDOW_MS=900000`
 - `RATE_LIMIT_MAX=100`
 
-After Render deploys, verify:
+After deploy, verify:
 
 ```text
-https://your-render-service.onrender.com/api/health
+https://your-backend-project.vercel.app/api/health
 ```
 
-## Frontend on Vercel
+## Frontend App
 
-Import the same GitHub repo into Vercel and set:
+Import the same GitHub repo into Vercel again and configure:
 
-- Root directory: `zestflow-frontend`
+- Project root directory: `zestflow-frontend`
 - Framework preset: Vite
 - Build command: `npm run build`
 - Output directory: `dist`
 - Install command: `npm install`
 
-Set this Vercel environment variable:
+Set this frontend environment variable:
 
-- `VITE_API_URL=https://your-render-service.onrender.com`
+- `VITE_API_URL=https://your-backend-project.vercel.app`
 
-After Vercel gives you the frontend URL, update Render's `CLIENT_URL` to that exact URL and redeploy the backend.
+After the frontend deploys, copy its Vercel URL back into the backend project's `CLIENT_URL` environment variable and redeploy the backend.
+
+## Note
+
+The REST API is Vercel-ready. Socket.IO needs a long-running server, so live websocket updates are disabled on Vercel serverless. The app will still use normal API calls.

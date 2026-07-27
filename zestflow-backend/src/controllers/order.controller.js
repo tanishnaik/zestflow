@@ -62,7 +62,7 @@ const placeOrder = async (req, res, next) => {
 
     // Alert restaurant
     const io = req.app.get('io');
-    io.to(`restaurant:${restaurantId}`).emit('tender:new_order', order);
+    io?.to(`restaurant:${restaurantId}`).emit('tender:new_order', order);
 
     return success(res, order, 'Order placed successfully', 201);
   } catch (err) { next(err); }
@@ -145,7 +145,7 @@ const updateOrderStatus = async (req, res, next) => {
     await order.save();
 
     const io = req.app.get('io');
-    io.to(`order:${order._id}`).emit('order:status_changed', { status, orderId: order._id, note });
+    io?.to(`order:${order._id}`).emit('order:status_changed', { status, orderId: order._id, note });
 
     return success(res, order, `Order marked as ${status}`);
   } catch (err) { next(err); }
